@@ -540,13 +540,16 @@ root.unmount();
 - Use `React.memo` when a component frequently receives the same props and is expensive to render. Stable props matter; new object, array, or function values can still cause a re-render.
 - Use `useMemo` for an expensive calculation whose dependencies are stable, and `useCallback` when a stable function identity helps a memoized child or another dependency. Neither should be added by default.
 - Use `useRef` for mutable values that do not need to trigger a render; do not use it as a replacement for visible state.
-- Use `useTransition`/`startTransition` for non-urgent updates and `useDeferredValue` when a derived value can lag behind urgent input.
-- In React 19+, use `useOptimistic` to show an expected result while an async Action is pending, and `useActionState` to manage the result and pending state of an Action or form submission. These improve responsiveness and user feedback, but they are not general-purpose render optimizations ([React hooks reference](https://react.dev/reference/react/hooks)).
-- Mention `useEffectEvent` when explaining Effects that need to read the latest props or state without making that logic cause the Effect to re-synchronize. It should not be used to hide missing Effect dependencies ([useEffectEvent](https://react.dev/reference/react/useEffectEvent)).
 - Extract reusable logic into custom Hooks; this improves reuse but does not automatically improve performance.
 - Avoid unnecessary prop drilling by improving component boundaries or using context/state management when appropriate. `useContext` can also re-render consumers when its value changes, so it is not inherently a performance optimization.
 - Use code splitting with dynamic `import()`, lazy-load large resources, and use list virtualization for very large lists.
 - Debounce or throttle frequent event-driven work such as search requests or scroll handlers.
+
+#### React 19+
+
+- Remember: **urgent input, delayed work**. Use `useTransition` or `startTransition` to mark an update as non-urgent, and `useDeferredValue` to let an expensive derived value catch up after urgent input.
+- For async Actions and forms, use `useOptimistic` to show the expected result immediately and `useActionState` to track the result, pending state, and errors. These Hooks improve responsiveness and feedback, not general-purpose render performance ([React hooks reference](https://react.dev/reference/react/hooks)).
+- Use `useEffectEvent` for Effect logic that needs the latest props or state without re-running the Effect. It is not a way to hide missing Effect dependencies ([useEffectEvent](https://react.dev/reference/react/useEffectEvent)).
 
 ### How to write unit tests for custom hooks?
 
