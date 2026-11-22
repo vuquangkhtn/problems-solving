@@ -551,6 +551,90 @@ root.unmount();
 - For async Actions and forms, use `useOptimistic` to show the expected result immediately and `useActionState` to track the result, pending state, and errors. These Hooks improve responsiveness and feedback, not general-purpose render performance ([React hooks reference](https://react.dev/reference/react/hooks)).
 - Use `useEffectEvent` for Effect logic that needs the latest props or state without re-running the Effect. It is not a way to hide missing Effect dependencies ([useEffectEvent](https://react.dev/reference/react/useEffectEvent)).
 
+#### The difference between `useDeferredValue` and unoptimized re-rendering
+
+- **Unoptimized re-rendering:** every urgent update is committed immediately, so each keystroke can trigger an expensive derived calculation and all dependent components in the same render pass. This can make typing or another user interaction feel delayed.
+- **`useDeferredValue`:** keeps the input's real `query` update urgent and gives React a separate, lower-priority version that can catch up later. React can finish the urgent input update first, then work through the deferred value and expensive result.
+- It does not debounce work or guarantee that rendering stops; React may retry the deferred render. For the biggest wins, combine it with component boundaries, `memo`, virtualization, or `useMemo` when profiling confirms they help.
+- Unlike a manually separate state variable, `useDeferredValue` participates in React's concurrent scheduling and can be interrupted or restarted.
+
+```tsx
+// Unoptimized: every keystroke also performs expensive filtering.
+function UnoptimizedSearch() {
+  const [query, setQuery] = useState("");
+
+  const results = filterThousandsOfProducts(query);
+
+  return (
+    <>
+      <input value={query} onChange={(event) => setQuery(event.target.value)} />
+      <ProductList products={results} />
+    </>
+  );
+}
+
+// Deferred: the input remains urgent while filtering catches up.
+function DeferredSearch() {
+  const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
+
+  const results = filterThousandsOfProducts(deferredQuery);
+
+  return (
+    <>
+      <input value={query} onChange={(event) => setQuery(event.target.value)} />
+      {query !== deferredQuery && <p>Updating results...</p>}
+      <ProductList products={results} />
+    </>
+  );
+}
+```
+
+- Use `useDeferredValue` for a local derived value: `<SearchResults query={deferredQuery} />`.
+- Use `useTransition` instead when the code can mark a state update itself as a transition and needs `isPending`.
+
+#### What is the `use` API, and how is it different from Hooks?
+
+- [`use(resource)`](https://react.dev/reference/react/use) reads a resource during rendering. It can read a context value or resolve a Promise.
+- Unlike a Hook, `use` is not a regular Hook: it can be called inside loops and conditional statements such as `if`. It must still be called from inside a component or a custom Hook.
+- Reading context with `use(ThemeContext)` works like `useContext`, but it is allowed in conditions and loops.
+- Reading a Promise with `use(promise)` suspends the component until the Promise resolves. Wrap the subtree in `<Suspense>` for a fallback and use an Error Boundary for rejected Promises.
+- A Promise passed to `use` should be cached or otherwise stable across re-renders. Creating a new Promise in the component body on every render can make the component suspend again.
+- `use` cannot be called inside `try/catch`. Also, in React Server Components, context reads with `use` are not supported and Promise values passed to Client Components must be serializable.
+
+```tsx
+import { Suspense, use, createContext } from "react";
+
+const ThemeContext = createContext("light");
+
+type User = { name: string };
+
+function Button({ showLabel }: { showLabel: boolean }) {
+  if (showLabel) {
+    const theme = use(ThemeContext);
+    return <button className={theme}>Save</button>;
+  }
+
+  return null;
+}
+
+function Profile({ userPromise }: { userPromise: Promise<User> }) {
+  const user = use(userPromise);
+
+  return <h1>{user.name}</h1>;
+}
+
+function ProfilePage({ userPromise }: { userPromise: Promise<User> }) {
+  return (
+    <Suspense fallback={<p>Loading profile...</p>}>
+      <Profile userPromise={userPromise} />
+    </Suspense>
+  );
+}
+```
+
+The key distinction is that `use` accepts a resource and may integrate suspension into rendering, while most Hooks such as `useState`, `useEffect`, and `useRef` follow the normal fixed Hook-call rules.
+
 ### How to write unit tests for custom hooks?
 
 <!-- id: ENY(b|8)-X, noteType: Basic-66869 -->
