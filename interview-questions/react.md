@@ -278,28 +278,6 @@ class ErrorBoundary extends Component {
 - Use `root.unmount()` and refs instead of the removed APIs.
 - **Legacy React 17 and earlier:** applications commonly used `render`, `hydrate`, `unmountComponentAtNode`, and `findDOMNode` from `react-dom`.
 
-### What is ReactDOMServer?
-
-<!-- id: fI:#fODmB`, noteType: Basic-66869 -->
-
-- Provides server-rendering APIs from `react-dom/server`.
-- Common APIs:
-  - `renderToString(element)` for a non-streaming HTML string.
-  - `renderToStaticMarkup(element)` when React-specific attributes are not needed.
-  - `renderToPipeableStream(element, options)` for streaming SSR in Node.js.
-  - `renderToReadableStream(element, options)` for Web Streams environments.
-- Prefer streaming APIs for new SSR systems that need Suspense and progressive output.
-- **Older non-streaming approach:** call `renderToString` or `renderToStaticMarkup` and send the complete HTML response before hydration.
-
-Example:
-
-```js
-import ReactDOMServer from 'react-dom/server';
-
-const html = ReactDOMServer.renderToString(<App />);
-// send html as response
-```
-
 ### Why is a component constructor usually called only once?
 
 <!-- id: QnC1mCl>/., noteType: Basic-66869 -->
@@ -415,9 +393,10 @@ src/
 
 - Hooks let you use state and other React features without writing a class (introduced in React 16.8).
 - Follow these rules:
-  - Call Hooks only at the top level of React functions, not inside loops, conditions, or nested functions.
-  - Call Hooks from React functions or other Hooks.
+  - Call ordinary Hooks only at the top level of React functions or custom Hooks, not inside loops, conditions, or nested functions.
+  - Call Hooks from React components or custom Hooks.
   - Start custom Hook names with the `use` prefix.
+  - `use(resource)` is not an ordinary Hook and may be called in loops or conditions, but it must still be called during rendering from a component or custom Hook.
 
 ### In which scenarios error boundaries do not catch errors?
 
@@ -551,6 +530,56 @@ root.unmount();
 - For async Actions and forms, use `useOptimistic` to show the expected result immediately and `useActionState` to track the result, pending state, and errors. These Hooks improve responsiveness and feedback, not general-purpose render performance ([React hooks reference](https://react.dev/reference/react/hooks)).
 - Use `useEffectEvent` for Effect logic that needs the latest props or state without re-running the Effect. It is not a way to hide missing Effect dependencies ([useEffectEvent](https://react.dev/reference/react/useEffectEvent)).
 
+#### What is in the built-in React Hooks reference?
+
+The official [Built-in React Hooks](https://react.dev/reference/react/hooks) reference groups Hooks by the React feature they expose.
+
+- **State: `useState`** returns a state value and an identity-stable setter. Use a lazy initializer for expensive initial state and functional updates when the next state depends on the previous state.
+- **State: `useReducer`** returns `[state, dispatch]` and centralizes state-transition logic in a pure reducer. Use it for related state or more complex update logic.
+- **State: `useOptimistic`** returns temporary optimistic state plus a setter for use inside an Action. It converges with the real value when the Action finishes.
+- **Context: `useContext`** reads and subscribes to the closest provider above the component. Context consumers re-render when the provider value changes; it does not accept a provider from the same component.
+- **Refs: `useRef`** returns a persistent `{ current }` object. Updating `.current` does not trigger a re-render and is useful for DOM nodes, timer IDs, and imperative escape hatches.
+- **Refs: `useImperativeHandle`** customizes the imperative handle exposed through a ref instead of exposing the underlying DOM node. React 19 supports `ref` as a normal prop; `forwardRef` is legacy for new code.
+- **Effects: `useEffect`** synchronizes an external system after the browser has painted. It accepts setup and cleanup functions and a dependency list.
+- **Effects: `useLayoutEffect`** runs synchronously before the browser repaints. It is mainly for layout measurements or preventing visible flicker; prefer `useEffect` for ordinary work.
+- **Effects: `useInsertionEffect`** exists for CSS-in-JS library authors that need to insert styles before layout Effects. Application code should usually use `useEffect` or `useLayoutEffect`.
+- **Effects: `useEffectEvent`** creates Effect-only event logic that always sees the latest committed values without being a dependency. Call Effect Events only inside an Effect or another Effect Event; do not use it to hide real Effect dependencies.
+- **Performance: `useMemo`** caches an expensive calculation's result until dependencies change. Do not use it as a general correctness mechanism.
+- **Performance: `useCallback`** caches a function definition until dependencies change, mainly for memoized children and dependency lists.
+- **Performance: `useTransition`** returns `[isPending, startTransition]` and marks state updates as non-blocking. It is useful for tabs or slow UI sections, but must not be used to control text input.
+- **Performance: `useDeferredValue`** returns a lagging copy of a value so urgent input can render first. It is useful for derived or child UI work and should not be expected to prevent network requests or debounce code.
+- **Other: `useDebugValue`** adds a readable label for a custom Hook in React DevTools. It is most useful in shared libraries and can defer formatting.
+- **Other: `useId`** generates a server-safe unique ID for accessibility attributes. Do not use it for list keys or cache keys.
+- **Other: `useSyncExternalStore`** subscribes to an external store with `subscribe`, `getSnapshot`, and optional `getServerSnapshot` functions. Store snapshots should be immutable and `getSnapshot` should remain referentially stable.
+- **Other: `useActionState`** returns `[state, dispatchAction, isPending]` for Action results. Its action receives the previous state and action payload and may be async.
+
+```tsx
+function HookExamples({ todos, roomId }: { todos: Todo[]; roomId: string }) {
+  const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
+  const [state, dispatch] = useReducer(todoReducer, todos);
+  const [isPending, startTransition] = useTransition();
+  const connectionRef = useRef<Connection | null>(null);
+  const [error, submitAction, isSubmitting] = useActionState(saveTodos, null);
+
+  useEffect(() => {
+    const connection = createConnection(roomId);
+    connectionRef.current = connection;
+    connection.connect();
+    return () => connection.disconnect();
+  }, [roomId]);
+
+  return (
+    <form action={submitAction}>
+      <input value={query} onChange={(event) => setQuery(event.target.value)} />
+      <button disabled={isPending || isSubmitting}>Save</button>
+      {error && <p role="alert">{error.message}</p>}
+      <TodoList items={filterTodos(state, deferredQuery)} />
+    </form>
+  );
+}
+```
+
 #### The difference between `useDeferredValue` and unoptimized re-rendering
 
 - **Unoptimized re-rendering:** every urgent update is committed immediately, so each keystroke can trigger an expensive derived calculation and all dependent components in the same render pass. This can make typing or another user interaction feel delayed.
@@ -561,7 +590,7 @@ root.unmount();
 ```tsx
 // Unoptimized: every keystroke also performs expensive filtering.
 function UnoptimizedSearch() {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
 
   const results = filterThousandsOfProducts(query);
 
@@ -575,7 +604,7 @@ function UnoptimizedSearch() {
 
 // Deferred: the input remains urgent while filtering catches up.
 function DeferredSearch() {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
 
   const results = filterThousandsOfProducts(deferredQuery);
@@ -603,9 +632,9 @@ function DeferredSearch() {
 - `use` cannot be called inside `try/catch`. Also, in React Server Components, context reads with `use` are not supported and Promise values passed to Client Components must be serializable.
 
 ```tsx
-import { Suspense, use, createContext } from "react";
+import { Suspense, use, createContext } from 'react';
 
-const ThemeContext = createContext("light");
+const ThemeContext = createContext('light');
 
 type User = { name: string };
 
@@ -783,9 +812,101 @@ The key distinction is that `use` accepts a resource and may integrate suspensio
 - **Suspense and streaming SSR:** React 18 expanded Suspense support for server rendering and introduced streaming APIs.
 - **Concurrent rendering:** Rendering can be interrupted and resumed; components must remain pure during render.
 
-### What are `createRoot()` and `hydrateRoot()`?
+### What are the built-in React components?
 
-- `createRoot(container)` creates a React 18+ client root:
+- [`<Fragment>`](https://react.dev/reference/react/Fragment) groups multiple JSX nodes without adding a DOM element. `<>...</>` is the shorthand form.
+- [`<Profiler>`](https://react.dev/reference/react/Profiler) measures render and commit work for a tree through an `onRender` callback. It is intended for profiling, not for general application logic.
+- [`<Suspense>`](https://react.dev/reference/react/Suspense) shows a fallback while a child is suspended, for example while loading code or reading a Promise. It does not fetch data itself.
+- [`<StrictMode>`](https://react.dev/reference/react/StrictMode) enables extra development-only checks, including remounting Effects to verify cleanup. It does not change production behavior or enable checks in production builds.
+- [`<Activity>`](https://react.dev/reference/react/Activity) hides and restores a UI subtree while preserving its state and effects, instead of unmounting the subtree. Use it for view modes or screens that may be restored.
+- [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition) animates a component tree during React Transitions and Suspense updates. `addTransitionType` can describe why a transition occurred.
+
+```tsx
+import { Profiler, Suspense, StrictMode } from 'react';
+
+export function App() {
+  return (
+    <StrictMode>
+      <Profiler
+        id="dashboard"
+        onRender={(id, phase, actualDuration) => {
+          console.log({ id, phase, actualDuration });
+        }}
+      >
+        <Suspense fallback={<p>Loading dashboard...</p>}>
+          <Dashboard />
+        </Suspense>
+      </Profiler>
+    </StrictMode>
+  );
+}
+```
+
+### What are the built-in React APIs?
+
+- [`createContext`](https://react.dev/reference/react/createContext) creates a Context object for passing a value through the tree. React 19 allows `<Context value={...}>`; `<Context.Provider>` remains compatible legacy syntax.
+- [`lazy`](https://react.dev/reference/react/lazy) creates a component that loads a default-exported component module when it is first rendered. It is normally wrapped in `<Suspense>`.
+- [`memo`](https://react.dev/reference/react/memo) skips a component re-render when props are unchanged by shallow comparison. Context changes and the component's own state can still trigger rendering.
+- [`startTransition`](https://react.dev/reference/react/startTransition) marks synchronous state updates as non-urgent outside a component. It is the standalone counterpart to the `startTransition` function returned by `useTransition`.
+- [`addTransitionType`](https://react.dev/reference/react/addTransitionType) associates a transition with a semantic cause that can be used with View Transitions.
+- [`act`](https://react.dev/reference/react/act) flushes pending React work and waits for it during tests before assertions run.
+- [`cache`](https://react.dev/reference/react/cache) memoizes a data fetch or computation for the lifetime of a server render or framework-managed render scope. Do not confuse it with browser HTTP caching.
+- [`cacheSignal`](https://react.dev/reference/react/cacheSignal) reports whether the lifetime of a `cache()` scope has ended, allowing work to stop.
+- [`captureOwnerStack`](https://react.dev/reference/react/captureOwnerStack) returns the current React Owner Stack in development for diagnostics. It is not for normal application control flow.
+- [`use`](https://react.dev/reference/react/use) reads a Promise, Context, or browser resource during rendering. It is a resource API, not an ordinary top-level-only Hook.
+
+```tsx
+import { lazy, memo, Suspense } from 'react';
+
+const Analytics = lazy(() => import('./Analytics'));
+
+const ProductRow = memo(function ProductRow({ name }: { name: string }) {
+  return <li>{name}</li>;
+});
+
+function App() {
+  return (
+    <Suspense fallback={<p>Loading analytics...</p>}>
+      <Analytics />
+    </Suspense>
+  );
+}
+```
+
+### What are the `react-dom` APIs?
+
+- [`createPortal`](https://react.dev/reference/react-dom/createPortal) renders React children into another DOM node while preserving the React event and component hierarchy.
+- [`flushSync`](https://react.dev/reference/react-dom/flushSync) forces state updates to commit synchronously. It should be rare because it can hurt performance or cause nested updates.
+- [`requestFormReset`](https://react.dev/reference/react-dom/requestFormReset) requests that a form reset during custom Action or Transition handling.
+- Resource preloading APIs include `prefetchDNS`, `preconnect`, `preload`, `preloadModule`, `preinit`, and `preinitModule`. Frameworks usually handle these for application code.
+- [`browser`](https://react.dev/reference/react-dom/browser) marks a component as browser-only during server rendering. It is used with `use(browser())`, and server rendering falls back to Suspense until the browser can render it.
+
+```tsx
+import { flushSync } from 'react-dom';
+import { createPortal } from 'react-dom';
+
+function Modal({ open, children }) {
+  if (!open) return null;
+
+  return createPortal(children, document.body);
+}
+
+function RefreshNow({ onRefresh }) {
+  function refresh() {
+    flushSync(() => onRefresh());
+  }
+
+  return <button onClick={refresh}>Refresh layout now</button>;
+}
+```
+
+- React DOM APIs belong to browser applications, not React Native. React 19 removed `findDOMNode`, legacy `hydrate`, legacy `render`, `unmountComponentAtNode`, `renderToNodeStream`, and `renderToStaticNodeStream`.
+
+### What is `react-dom/client`?
+
+- [`createRoot`](https://react.dev/reference/react-dom/client/createRoot) creates a browser root and belongs at the application entry point. `root.render(<App />)` renders or updates it, and `root.unmount()` removes the mounted tree.
+- [`hydrateRoot`](https://react.dev/reference/react-dom/client/hydrateRoot) attaches to HTML previously generated on the server. The server and first client render must have matching component trees and markup.
+- Frameworks commonly call these APIs; most individual components should not.
 
 ```tsx
 import { createRoot } from 'react-dom/client';
@@ -794,15 +915,47 @@ const root = createRoot(document.getElementById('root')!);
 root.render(<App />);
 ```
 
-- `hydrateRoot(container, element)` attaches React to HTML generated by the server:
-
 ```tsx
 import { hydrateRoot } from 'react-dom/client';
 
 hydrateRoot(document.getElementById('root')!, <App />);
 ```
 
-- `createRoot` and `hydrateRoot` enable React 18 concurrent features; legacy `ReactDOM.render` and `ReactDOM.hydrate` do not.
+### What is `react-dom/server`?
+
+- Server APIs generate initial HTML and are used at the server entry point, not from ordinary components.
+- Web Streams: `renderToReadableStream` renders or resumes a React stream for browser, Deno, and edge runtimes; `resume` continues HTML produced by `prerender`.
+- Node.js Streams: `renderToPipeableStream` streams HTML through a pipeable Node.js stream; `resumeToPipeableStream` resumes a Node static prerender.
+- Legacy non-streaming APIs: `renderToString` renders a complete string and `renderToStaticMarkup` renders non-interactive HTML. They have less Suspense and streaming functionality than the streaming APIs.
+- Prefer streaming APIs in supported environments. Node.js compatibility methods based on Web Streams exist but have worse performance.
+
+```tsx
+import { renderToPipeableStream } from 'react-dom/server';
+
+const { pipe } = renderToPipeableStream(<App />, {
+  onShellReady() {
+    response.setHeader('Content-Type', 'text/html');
+    pipe(response);
+  },
+});
+```
+
+### What is `react-dom/static`?
+
+- Static React DOM APIs generate HTML that is intended to be served after prerendering, rather than hydrating an interactive application.
+- `prerender` produces static HTML as a Web Readable Stream; `resumeAndPrerender` continues an interrupted or deferred static prerender.
+- `prerenderToNodeStream` and `resumeAndPrerenderToNodeStream` provide the equivalent Node.js Stream APIs.
+- Use static APIs for export/build-time pages or frameworks that need the HTML shell. Use `react-dom/server` streaming APIs when serving interactive server-rendered HTML.
+
+```tsx
+import { prerender } from 'react-dom/static';
+
+const result = await prerender(<App />, {
+  bootstrapModules: ['/assets/app.js'],
+});
+
+await result.prelude.pipeTo(responseBody);
+```
 
 ### What are React Actions in React 19?
 
@@ -813,8 +966,10 @@ hydrateRoot(document.getElementById('root')!, <App />);
 
 ### What is `useActionState`?
 
-- `useActionState(action, initialState)` returns the latest action result, a wrapped action, and a pending flag.
+- `useActionState(action, initialState)` returns `[state, dispatchAction, isPending]`: the latest action result, a wrapped action, and a pending flag.
 - It is useful for form submissions that need validation or server-response state.
+- The action receives the previous state and the submitted payload; it may be async and perform side effects.
+- Calls are queued sequentially, and the `dispatchAction` identity is stable.
 
 ```tsx
 import { useActionState } from 'react';
@@ -839,22 +994,7 @@ function ProfileForm() {
 - `useOptimistic(value)` provides a temporary optimistic value while an Action is pending.
 - The UI updates immediately and automatically returns to the source value when the Action completes or fails.
 - Use it for interactions such as likes, comments, toggles, or optimistic form submissions.
-
-### What is the React 19 `use` API?
-
-- `use(resource)` reads a Promise or Context during render.
-- When passed a Promise, React suspends the component until the Promise resolves or rejects.
-- It must still be called from a component or custom Hook, but unlike ordinary Hooks it may be used inside conditions and loops.
-- Use a `<Suspense>` boundary and an error boundary around asynchronous resources.
-
-```tsx
-import { use } from 'react';
-
-function Comments({ commentsPromise }) {
-  const comments = use(commentsPromise);
-  return comments.map((comment) => <p key={comment.id}>{comment.text}</p>);
-}
-```
+- Its setter must be called inside a Transition or Action; it accepts a direct value or updater and may be paired with a pure reducer.
 
 ### What changed for refs in React 19?
 
