@@ -119,6 +119,12 @@
 
 ## Binary Search Tree (BST)
 
+In a binary search tree, values smaller than a node go in its left subtree, and larger values go in its right subtree. Follow the highlighted comparisons below to find `6`.
+
+![Binary search tree with the path from 8 through 3 to 6 highlighted](./images/binary-search-tree.svg)
+
+Search and insertion follow one path, so they take `O(h)` time for tree height `h`: `O(log n)` when balanced and `O(n)` when badly skewed. This diagram was created for this repository after reviewing an [algorithms and data structures cheat sheet](https://github.com/vuquangkhtn/algorithms-and-data-structures-cheat-sheet).
+
 **Use Cases:**
 
 - Sorted data with dynamic insertion/deletion
@@ -131,7 +137,7 @@
 
 - Insert words maintaining BST property
 - In-order traversal gives sorted words
-- Find words starting with prefix in O(log n)
+- Find a prefix range in `O(h + k)` time for `k` matching words
 
 ---
 

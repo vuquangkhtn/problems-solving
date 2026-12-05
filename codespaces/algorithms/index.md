@@ -6,6 +6,7 @@ Welcome to the comprehensive algorithms and data structures section! This collec
 
 ### Core Techniques
 
+- **[Time Complexity](./complexity.md)** - Compare common growth patterns before choosing an algorithm
 - **[Backtracking](./Backtracking/)** - Systematic exploration of solution spaces
 - **[Binary Search](./Binary%20Search/)** - Efficient searching in sorted arrays
 - **[Dynamic Programming](./DynamicProgram/)** - Optimization through memoization

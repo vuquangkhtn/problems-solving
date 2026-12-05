@@ -16,6 +16,10 @@ Drawing pictures is the SECRET WEAPON for understanding DP! Here's how to do it 
 
 #### Example: Fibonacci Numbers
 
+The recursion tree below shows why caching helps: plain recursion computes `F(3)` twice while finding `F(5)`. Memoization stores the first result and reuses it. This diagram was created for this repository after reviewing an [algorithms and data structures cheat sheet](https://github.com/vuquangkhtn/algorithms-and-data-structures-cheat-sheet).
+
+![Fibonacci recursion tree showing that computing F(5) repeats the F(3) subproblem](./images/fibonacci-recursion.svg)
+
 ```
 Problem: F(n) = F(n-1) + F(n-2)
 

@@ -2,6 +2,10 @@
 
 This document contains template implementations for various binary tree traversal algorithms.
 
+The same tree produces different visit orders depending on when the current node is processed. The diagram was created for this repository after reviewing an [algorithms and data structures cheat sheet](https://github.com/vuquangkhtn/algorithms-and-data-structures-cheat-sheet).
+
+![A binary tree and its preorder, inorder, postorder, and level-order visit sequences](./images/traversal-orders.svg)
+
 ## Tree Node Definition
 
 ```typescript
