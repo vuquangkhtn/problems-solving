@@ -29,6 +29,20 @@ For non-negative edge weights, **Dijkstra's algorithm** repeatedly chooses the u
 
 In this example, `A → B → C → D` costs `2 + 1 + 1 = 4`; the alternatives through `A → C` or `B → D` cost more. Dijkstra's algorithm requires **non-negative weights**.
 
+## Runnable Graph Algorithms
+
+The [TypeScript examples](./graph-algorithms.ts) export `bfs`, `dfs`, and `dijkstra`. They use adjacency lists whose keys are vertex names. Neighbor order determines traversal order; a vertex absent from the graph yields an empty traversal.
+
+```typescript
+const graph = { A: ['B', 'C'], B: ['D'], C: [], D: [] };
+bfs(graph, 'A'); // ['A', 'B', 'C', 'D']
+dfs(graph, 'A'); // ['A', 'B', 'D', 'C']
+```
+
+For weighted edges, `dijkstra(weightedGraph, start, target)` returns `{ distance, path }`, or `null` when an endpoint is missing or the target is unreachable. It rejects negative and nonfinite edge weights. The priority queue is a binary min heap; duplicate tentative distances are ignored when removed. Traversals take `O(V + E)` time. Dijkstra takes `O((V + E) log (V + E))` time and `O(V + E)` space with this queue.
+
+The [focused tests](./graph-algorithms.test.ts) cover cycles, disconnected vertices, cheaper alternative routes, zero weights, and invalid weights.
+
 These diagrams were created for this repository after reviewing an [algorithms and data structures cheat sheet](https://github.com/vuquangkhtn/algorithms-and-data-structures-cheat-sheet).
 
 ## Practice in This Folder

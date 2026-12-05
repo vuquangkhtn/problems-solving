@@ -89,7 +89,7 @@
 - Finding top K largest elements
 - Heap sort algorithm
 - Load balancing
-- Dijkstra's algorithm (max version)
+- Scheduling when larger priority values should be served first
 
 **Scenario:** Getting top K most frequent elements
 

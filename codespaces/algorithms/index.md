@@ -21,6 +21,7 @@ Welcome to the comprehensive algorithms and data structures section! This collec
 ### Problem-Solving Patterns
 
 - **[Sliding Window](./Sliding%20Window/)** - Efficient array/string processing
+- **[Frequency Counter](./frequency-counter.md)** - Count values once for anagrams, duplicates, and top K problems
 - **[Multi Pointers](./Multi%20Pointers/)** - Two-pointer and multi-pointer techniques
 - **[Merge Interval](./MergeInterval/)** - Interval manipulation problems
 - **[Next Greater Element](./Next%20Greater%20Element/)** - Stack-based solutions
