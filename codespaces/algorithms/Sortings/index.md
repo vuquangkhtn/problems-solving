@@ -4,6 +4,8 @@
 
 Sorting is one of the most fundamental operations in computer science. Understanding different sorting algorithms, their trade-offs, and when to use each one is crucial for technical interviews and real-world applications.
 
+The animations below were created for this repository after reviewing an [algorithms and data structures cheat sheet](https://github.com/vuquangkhtn/algorithms-and-data-structures-cheat-sheet).
+
 ## Algorithm Comparison Table
 
 | Algorithm | Best Case | Average Case | Worst Case | Space | Stable | In-Place | Notes |
@@ -22,6 +24,8 @@ Sorting is one of the most fundamental operations in computer science. Understan
 
 ### 1. Bubble Sort
 **Concept**: Repeatedly swap adjacent elements if they're in wrong order
+
+![Bubble sort swaps adjacent out-of-order values until the array is sorted](./images/bubble-sort.svg)
 
 ```typescript
 function bubbleSort(arr: number[]): number[] {
@@ -49,6 +53,8 @@ function bubbleSort(arr: number[]): number[] {
 ### 2. Selection Sort
 **Concept**: Find minimum element and place it at the beginning
 
+![Selection sort places the smallest remaining value into the sorted prefix](./images/selection-sort.svg)
+
 ```typescript
 function selectionSort(arr: number[]): number[] {
     const result = [...arr];
@@ -75,6 +81,8 @@ function selectionSort(arr: number[]): number[] {
 ### 3. Insertion Sort
 **Concept**: Build sorted array one element at a time
 
+![Insertion sort inserts each value into the sorted prefix](./images/insertion-sort.svg)
+
 ```typescript
 function insertionSort(arr: number[]): number[] {
     const result = [...arr];
@@ -99,6 +107,8 @@ function insertionSort(arr: number[]): number[] {
 
 ### 1. Merge Sort
 **Concept**: Divide and conquer - split array and merge sorted halves
+
+![Merge sort combines sorted runs into increasingly larger sorted runs](./images/merge-sort.svg)
 
 ```typescript
 function mergeSort(arr: number[]): number[] {
@@ -131,6 +141,10 @@ function merge(left: number[], right: number[]): number[] {
 
 ### 2. Quick Sort
 **Concept**: Choose pivot, partition around it, recursively sort partitions
+
+The animation follows the in-place partition variant shown below.
+
+![In-place quick sort places each pivot between smaller and larger values](./images/quick-sort.svg)
 
 ```typescript
 function quickSort(arr: number[]): number[] {
@@ -243,6 +257,10 @@ function countingSort(arr: number[], maxValue: number): number[] {
 
 ### 2. Radix Sort
 **Use Case**: Fixed-length integer or string keys
+
+This example sorts non-negative integers by ones digit, then tens digit. Each digit pass preserves the order from the previous pass.
+
+![Radix sort stably orders values by ones digit and then tens digit](./images/radix-sort.svg)
 
 ```typescript
 function radixSort(arr: number[]): number[] {

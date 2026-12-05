@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="640" height="320" viewBox="0 0 640 320">
+  <title id="title">Max heap and its array indexes</title>
+  <desc id="desc">The max heap 90, 70, 80, 40, 60, 50, 30. Index zero has children at one and two. Index one has children at three and four. Index two has children at five and six.</desc>
+  <style>
+    .edge { stroke: #94a3b8; stroke-width: 2; }
+    .node { fill: #2563eb; }
+    .value { fill: white; font: 600 17px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+    .index { fill: #334155; font: 12px system-ui, sans-serif; text-anchor: middle; }
+    .heading { fill: #172554; font: 600 16px system-ui, sans-serif; }
+    .cell { fill: white; stroke: #94a3b8; }
+    .cell-value { fill: #172554; font: 600 16px system-ui, sans-serif; text-anchor: middle; }
+  </style>
+  <rect width="640" height="320" rx="12" fill="#f8fafc"/>
+  <text x="30" y="28" class="heading">Tree</text>
+  <path class="edge" d="M320 57 180 112 M320 57 460 112 M180 112 90 174 M180 112 270 174 M460 112 370 174 M460 112 550 174"/>
+  <g>
+    <circle class="node" cx="320" cy="55" r="22"/><text class="value" x="320" y="55">90</text><text class="index" x="320" y="91">i=0</text>
+    <circle class="node" cx="180" cy="112" r="22"/><text class="value" x="180" y="112">70</text><text class="index" x="180" y="148">i=1</text>
+    <circle class="node" cx="460" cy="112" r="22"/><text class="value" x="460" y="112">80</text><text class="index" x="460" y="148">i=2</text>
+    <circle class="node" cx="90" cy="174" r="22"/><text class="value" x="90" y="174">40</text><text class="index" x="90" y="211">i=3</text>
+    <circle class="node" cx="270" cy="174" r="22"/><text class="value" x="270" y="174">60</text><text class="index" x="270" y="211">i=4</text>
+    <circle class="node" cx="370" cy="174" r="22"/><text class="value" x="370" y="174">50</text><text class="index" x="370" y="211">i=5</text>
+    <circle class="node" cx="550" cy="174" r="22"/><text class="value" x="550" y="174">30</text><text class="index" x="550" y="211">i=6</text>
+  </g>
+  <text x="30" y="249" class="heading">Same values in an array</text>
+  <g>
+    <rect class="cell" x="74" y="262" width="70" height="35"/><text class="cell-value" x="109" y="286">90</text><text class="index" x="109" y="312">0</text>
+    <rect class="cell" x="144" y="262" width="70" height="35"/><text class="cell-value" x="179" y="286">70</text><text class="index" x="179" y="312">1</text>
+    <rect class="cell" x="214" y="262" width="70" height="35"/><text class="cell-value" x="249" y="286">80</text><text class="index" x="249" y="312">2</text>
+    <rect class="cell" x="284" y="262" width="70" height="35"/><text class="cell-value" x="319" y="286">40</text><text class="index" x="319" y="312">3</text>
+    <rect class="cell" x="354" y="262" width="70" height="35"/><text class="cell-value" x="389" y="286">60</text><text class="index" x="389" y="312">4</text>
+    <rect class="cell" x="424" y="262" width="70" height="35"/><text class="cell-value" x="459" y="286">50</text><text class="index" x="459" y="312">5</text>
+    <rect class="cell" x="494" y="262" width="70" height="35"/><text class="cell-value" x="529" y="286">30</text><text class="index" x="529" y="312">6</text>
+  </g>
+</svg>

@@ -4,6 +4,8 @@
 
 A heap is a specialized tree-based data structure that satisfies the heap property. It's commonly implemented as a binary heap using an array representation, making it efficient for priority queue operations.
 
+The diagram below was created for this repository after reviewing an [algorithms and data structures cheat sheet](https://github.com/vuquangkhtn/algorithms-and-data-structures-cheat-sheet).
+
 ## Key Concepts
 
 ### Heap Property
@@ -15,6 +17,10 @@ For a node at index `i`:
 - Left child: `2*i + 1`
 - Right child: `2*i + 2`
 - Parent: `Math.floor((i-1)/2)`
+
+![A max heap shown as a tree and as the array 90, 70, 80, 40, 60, 50, 30](./images/heap-array-indexes.svg)
+
+For example, the children of index `1` are indexes `3` and `4` (values `40` and `60`).
 
 ### Time Complexities
 - **Insert**: O(log n)
