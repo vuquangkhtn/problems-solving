@@ -63,7 +63,32 @@ In practice, I use cookies for authentication and server-required data, sessionS
 
 A closure is a function that has access to the variables in its outer scope, even after the outer function has returned. In other words, a closure allows a function to “remember” the environment in which it was created.
 
-Closures are commonly used in JavaScript for things like creating private variables and functions, implementing currying, and avoiding memory leaks.
+```js
+function makeCounter() {
+  let count = 0;
+  return () => ++count; // Remembers count after makeCounter returns.
+}
+
+const counter = makeCounter();
+counter(); // 1
+counter(); // 2
+```
+
+Closures are commonly used to keep state private and to implement currying.
+
+### What is currying, and when would you use it?
+
+Currying turns a function that takes several arguments into a chain of functions that each take one argument. The inner function remembers earlier arguments through a closure.
+
+```js
+const hasMinLength = min => text => text.length >= min;
+
+const isValidUsername = hasMinLength(3); // Set the minimum once.
+isValidUsername('sam'); // true
+isValidUsername('jo');  // false
+```
+
+Use it when you want to configure a function once and reuse it, such as a validator or callback. For a one-off call, a regular function with multiple arguments is usually clearer.
 
 ### Explain why the following doesn't work as an IIFE: function foo(){ }();. What needs to be changed to properly make it an IIFE?
 

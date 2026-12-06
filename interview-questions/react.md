@@ -746,7 +746,6 @@ The key distinction is that `use` accepts a resource and may integrate suspensio
 - React guarantees that the setter identity is stable across renders, so it can be omitted from Effect or callback dependency lists.
 - If the new state is identical to the current state (using `Object.is`), React can skip rendering children and firing Effects.
 - With a React 18 `createRoot`, React automatically batches updates from promises, timers, native events, and React events.
-- Use functional updates when the next state depends on the previous state.
 
 ### useRef
 
@@ -783,8 +782,6 @@ The key distinction is that `use` accepts a resource and may integrate suspensio
 - To control when an Effect runs:
   - Provide dependencies to re-run it when those values change.
   - Pass an empty dependency array to run it after the initial render only.
-- Practice challenge: https://www.greatfrontend.com/questions/javascript/use-query?framework=react&tab=coding
-- Reference: https://react.dev/learn/synchronizing-with-effects
 
 ### useEffect vs useLayoutEffect
 
