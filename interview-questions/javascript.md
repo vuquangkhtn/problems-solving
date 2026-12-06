@@ -81,11 +81,11 @@ Closures are commonly used to keep state private and to implement currying.
 Currying turns a function that takes several arguments into a chain of functions that each take one argument. The inner function remembers earlier arguments through a closure.
 
 ```js
-const hasMinLength = min => text => text.length >= min;
+const hasMinLength = (min) => (text) => text.length >= min;
 
 const isValidUsername = hasMinLength(3); // Set the minimum once.
 isValidUsername('sam'); // true
-isValidUsername('jo');  // false
+isValidUsername('jo'); // false
 ```
 
 Use it when you want to configure a function once and reuse it, such as a validator or callback. For a one-off call, a regular function with multiple arguments is usually clearer.
@@ -108,10 +108,7 @@ Why `function foo(){}();` throws
 Correct syntax
 
 ```js
-(function foo() {
-  // code
-})();
-// or
+// using function declaration
 (function foo() {
   // code
 })();
