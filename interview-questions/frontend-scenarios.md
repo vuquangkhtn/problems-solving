@@ -29,6 +29,7 @@ Practice each answer as a diagnosis, a plan, and a way to check the result. Thes
 13. [How would you implement an A/B testing system that safely rolls out experiments and tracks results?](./frontend-scenarios/13-ab-testing.md)
 14. [A CSS animation performs poorly on mobile. How would you profile, debug, and optimize it?](./frontend-scenarios/14-mobile-animation.md)
 15. [How would you architect real-time UI updates in React using WebSockets or Server-Sent Events?](./frontend-scenarios/15-realtime-react.md)
+16. [How would you design a live-tracking map for officers and police?](./frontend-scenarios/16-live-tracking-map.md)
 
 ### What interviewers evaluate
 
