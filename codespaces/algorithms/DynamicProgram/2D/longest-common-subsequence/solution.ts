@@ -6,8 +6,10 @@
 // Approach: Dynamic Programming
 // Illustration: https://www.youtube.com/watch?v=Ua0GhsJSlWM
 
-function longestCommonSubsequence(text1: string, text2: string): number {
-  const dp = Array.from(new Array(text1.length + 1), () => new Array(text2.length + 1).fill(0));
+export function longestCommonSubsequence(text1: string, text2: string): number {
+  const dp: number[][] = Array.from(new Array(text1.length + 1), () =>
+    new Array(text2.length + 1).fill(0)
+  );
 
   for (let i = 1; i <= text1.length; i++) {
     for (let j = 1; j <= text2.length; j++) {

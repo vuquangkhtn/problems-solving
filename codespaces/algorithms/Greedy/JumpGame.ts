@@ -22,7 +22,7 @@
  * If at any point our current position exceeds the furthest reachable position,
  * we know we can't reach the end.
  */
-function canJump(nums: number[]): boolean {
+export function canJump(nums: number[]): boolean {
   if (nums.length <= 1) return true;
 
   let maxReach = 0; // Furthest position we can reach
@@ -54,7 +54,7 @@ function canJump(nums: number[]): boolean {
  * Key Insight: Start from the end and work backwards.
  * Keep track of the leftmost position from which we can reach the target.
  */
-function canJumpBackwards(nums: number[]): boolean {
+export function canJumpBackwards(nums: number[]): boolean {
   let target = nums.length - 1; // Start from the last index
 
   // Work backwards from second-to-last position
@@ -77,7 +77,7 @@ function canJumpBackwards(nums: number[]): boolean {
  *
  * This shows the DP approach for educational purposes.
  */
-function canJumpDP(nums: number[]): boolean {
+export function canJumpDP(nums: number[]): boolean {
   const n = nums.length;
   const dp: boolean[] = new Array(n).fill(false);
   dp[0] = true; // We start at index 0

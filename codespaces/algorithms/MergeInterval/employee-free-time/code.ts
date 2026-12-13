@@ -1,4 +1,4 @@
-import { Interval, IInterval } from './interval.ts';
+import { Interval, type IInterval } from './interval.ts';
 
 function employeeFreeTime(schedule: Array<Array<IInterval>>) {
   const mergedSchedules = schedule.flat();
@@ -23,7 +23,7 @@ function employeeFreeTime(schedule: Array<Array<IInterval>>) {
     mergedIntervals.push(merged);
   }
 
-  const result = [];
+  const result: Interval[] = [];
   for (let i = 1; i < mergedIntervals.length; i++) {
     if (mergedIntervals[i].start > mergedIntervals[i - 1].end) {
       result.push(new Interval(mergedIntervals[i - 1].end, mergedIntervals[i].start));

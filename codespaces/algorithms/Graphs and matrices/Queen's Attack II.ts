@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -39,9 +40,9 @@ function readLine(): string {
 
 const MIN_LENGTH = 1;
 
-function queensAttack(
+export function queensAttack(
   n: number,
-  k: number,
+  _k: number,
   r_q: number,
   c_q: number,
   obstacles: number[][]
@@ -58,9 +59,9 @@ function queensAttack(
     [-1, 1], // RIGH_DOWN
   ];
 
-  const obstacleMap = obstacles.reduce<any>((cur, obstacle) => {
+  const obstacleMap = obstacles.reduce<Record<string, number>>((cur, obstacle) => {
     const [r, c] = obstacle;
-    cur[`${r},${c}` as string] = 1;
+    cur[`${r},${c}`] = 1;
     return cur;
   }, {});
 
@@ -86,7 +87,7 @@ function queensAttack(
   }
 
   let count = 0;
-  for (let step of STEPS) {
+  for (const step of STEPS) {
     count += countStep(step);
   }
 
@@ -94,7 +95,10 @@ function queensAttack(
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const firstMultipleInput: string[] = readLine().replace(/\s+$/g, '').split(' ');
 
@@ -108,7 +112,7 @@ function main() {
 
   const c_q: number = parseInt(secondMultipleInput[1], 10);
 
-  let obstacles: number[][] = Array(k);
+  const obstacles: number[][] = Array(k);
 
   for (let i: number = 0; i < k; i++) {
     obstacles[i] = readLine()

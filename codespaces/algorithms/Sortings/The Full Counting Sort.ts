@@ -30,7 +30,7 @@ function readLine(): string {
  * The function accepts 2D_STRING_ARRAY arr as parameter.
  */
 
-function countSort(arr: string[][]): void {
+export function countSort(arr: string[][]): void {
   // Write your code here
 
   const store: Array<Array<number | string>> = Array.from(new Array(100), () => []);
@@ -47,7 +47,7 @@ function countSort(arr: string[][]): void {
   // show result
   let strResult = '';
   // O(100)
-  for (let item of store) {
+  for (const item of store) {
     if (item.length > 0) {
       strResult += item.join(' ');
       strResult += ' ';
@@ -60,7 +60,7 @@ function countSort(arr: string[][]): void {
 function main() {
   const n: number = parseInt(readLine().trim(), 10);
 
-  let arr: string[][] = Array(n);
+  const arr: string[][] = Array(n);
 
   for (let i: number = 0; i < n; i++) {
     arr[i] = readLine().replace(/\s+$/g, '').split(' ');

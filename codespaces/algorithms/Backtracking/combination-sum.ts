@@ -1,12 +1,11 @@
 // https://leetcode.com/problems/combination-sum
 
-function combinationSum(candidates: number[], target: number): number[][] {
+export function combinationSum(candidates: number[], target: number): number[][] {
   const result: number[][] = [];
 
   const getSum = (arr: number[]) => arr.reduce((acc, val) => acc + val, 0);
 
-  const backtracking = (index, arr: number[] = []) => {
-    const key = JSON.stringify(arr);
+  const backtracking = (index: number, arr: number[] = []) => {
     const sum = getSum(arr);
     // console.log(index, arr, sum);
     if (sum === target) {

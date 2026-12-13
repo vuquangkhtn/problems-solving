@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -32,7 +33,7 @@ function readLine(): string {
  * The function accepts 2D_INTEGER_ARRAY A as parameter.
  */
 
-function surfaceArea(A: number[][]): number {
+export function surfaceArea(A: number[][]): number {
   // Write your code here
 
   // pre define
@@ -63,7 +64,7 @@ function surfaceArea(A: number[][]): number {
       }
       let cellAreaTotal = cellCubes * 4 + 2;
 
-      for (let direction of DIRECTIONS) {
+      for (const direction of DIRECTIONS) {
         const edgeCube = A[r + direction[0]]?.[c + direction[1]] ?? 0;
 
         cellAreaTotal -= Math.min(cellCubes, edgeCube);
@@ -77,15 +78,16 @@ function surfaceArea(A: number[][]): number {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const firstMultipleInput: string[] = readLine().replace(/\s+$/g, '').split(' ');
 
   const H: number = parseInt(firstMultipleInput[0], 10);
 
-  const W: number = parseInt(firstMultipleInput[1], 10);
-
-  let A: number[][] = Array(H);
+  const A: number[][] = Array(H);
 
   for (let i: number = 0; i < H; i++) {
     A[i] = readLine()

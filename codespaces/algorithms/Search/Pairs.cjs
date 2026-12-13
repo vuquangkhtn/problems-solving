@@ -61,19 +61,28 @@ function pairs(k, arr) {
       continue;
     }
 
-    result++;
-    left++;
+    // Repeated values count once per pair: every copy of the smaller value pairs
+    // with every copy of the larger one.
+    let smallerRun = 1;
+    while (arr[left + smallerRun] === leftNum) smallerRun++;
+    let largerRun = 1;
+    while (arr[right + largerRun] === rightNum) largerRun++;
+
+    result += smallerRun * largerRun;
+    left += smallerRun;
+    right += largerRun;
   }
 
   return result;
 }
 
 function main() {
-  const ws = fs.createWriteStream(process.env.OUTPUT_PATH);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.cjs < input` works.
+  const ws = process.env.OUTPUT_PATH
+    ? fs.createWriteStream(process.env.OUTPUT_PATH)
+    : process.stdout;
 
   const firstMultipleInput = readLine().replace(/\s+$/g, '').split(' ');
-
-  const n = parseInt(firstMultipleInput[0], 10);
 
   const k = parseInt(firstMultipleInput[1], 10);
 

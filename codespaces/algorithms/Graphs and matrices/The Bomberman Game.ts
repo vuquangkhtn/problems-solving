@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -51,7 +52,7 @@ const getNextDetonatedGrid = (grid: string[]): string[] => {
 
       if (point === 'O') {
         detonatedGrid[r][c] = '.';
-        for (let direction of directions) {
+        for (const direction of directions) {
           const [x, y] = direction;
           if (detonatedGrid[r + x] && detonatedGrid[r + x][c + y]) {
             detonatedGrid[r + x][c + y] = '.';
@@ -65,7 +66,7 @@ const getNextDetonatedGrid = (grid: string[]): string[] => {
   return strDetonatedGrid;
 };
 
-function bomberMan(n: number, grid: string[]): string[] {
+export function bomberMan(n: number, grid: string[]): string[] {
   // Write your code here
   // 0 -> place bombs initial
   // 1 -> do nothing -> grid 1
@@ -101,17 +102,18 @@ function bomberMan(n: number, grid: string[]): string[] {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const firstMultipleInput: string[] = readLine().replace(/\s+$/g, '').split(' ');
 
   const r: number = parseInt(firstMultipleInput[0], 10);
 
-  const c: number = parseInt(firstMultipleInput[1], 10);
-
   const n: number = parseInt(firstMultipleInput[2], 10);
 
-  let grid: string[] = [];
+  const grid: string[] = [];
 
   for (let i: number = 0; i < r; i++) {
     const gridItem: string = readLine();

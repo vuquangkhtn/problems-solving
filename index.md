@@ -3,65 +3,80 @@ layout: home
 
 hero:
   name: 'Software Engineer Prep'
-  text: 'Comprehensive Knowledge Base'
+  text: 'Interview Knowledge Base'
   tagline: 'Master the fundamentals, ace the interview'
   actions:
     - theme: brand
-      text: Start Learning
-      link: /knowledges/0. web-developer-todo
+      text: Start learning
+      link: /knowledges/
     - theme: alt
-      text: View on GitHub
-      link: https://github.com/your-username/problems-solving
+      text: Interview questions
+      link: /interview-questions/
+    - theme: alt
+      text: Algorithms & data structures
+      link: /codespaces/
 
 features:
-  - title: Web Development Fundamentals
-    details: Master the core concepts of web development, from loading websites to JavaScript execution and performance optimization.
+  - title: Web fundamentals
+    details: How a page loads, how JavaScript executes, and what makes it fast.
     icon: 🌐
-  - title: Frontend Technologies
-    details: Deep dive into modern frontend technologies including React, TypeScript, bundlers, and micro-frontend architectures.
+    link: /knowledges/1.%20loading-a-website
+    linkText: Start here
+  - title: Frontend technologies
+    details: React, TypeScript, module systems and bundlers, each with interview talking points.
     icon: ⚛️
-  - title: Algorithm Practice
-    details: Comprehensive collection of algorithm problems and solutions organized by patterns and difficulty levels.
-    icon: 🧮
-  - title: System Design
-    details: Learn to design scalable systems and understand distributed system concepts for senior-level interviews.
-    icon: 🏗️
-  - title: Interview Ready
-    details: Each topic includes interview gold points, talking points, and practical examples to demonstrate your knowledge.
+    link: /knowledges/5.%20react
+    linkText: Browse topics
+  - title: Interview questions
+    details: Topic by topic Q&A, from React and JavaScript to Node.js, HTML/CSS and security.
     icon: 💼
-  - title: Continuous Learning
-    details: Regularly updated content with latest industry trends, best practices, and emerging technologies.
-    icon: 📚
+    link: /interview-questions/
+    linkText: Practice
+  - title: Frontend scenarios
+    details: Sixteen open-ended prompts, from a 100K-row list to a live tracking map.
+    icon: 🎯
+    link: /interview-questions/frontend-scenarios
+    linkText: Walk through them
+  - title: Algorithms & data structures
+    details: Pattern guides and runnable HackerRank and LeetCode solutions in TypeScript.
+    icon: 🧮
+    link: /codespaces/algorithms/
+    linkText: Study patterns
+  - title: Architecture
+    details: Micro-frontends, rendering strategies, and how Webpack compares with Vite.
+    icon: 🏗️
+    link: /knowledges/8.%20microfrontend-with-webcomponents
+    linkText: Compare approaches
 ---
 
-## Quick Navigation
+## Explore the site
 
-### 📖 Knowledge Base
+### 📖 Knowledge base
 
-Structured learning path covering essential software engineering topics:
+A learning path through the web platform, each page ending with the points worth saying out loud in an interview.
 
-- **[Web Developer Todo](/knowledges/0.%20web-developer-todo)** - Essential skills checklist
-- **[Loading a Website](/knowledges/1.%20loading-a-website)** - Browser fundamentals
-- **[JavaScript Execution](/knowledges/2.%20javascript-execution)** - Runtime concepts
-- **[Web Performance](/knowledges/3.%20web-performance)** - Optimization techniques
-- **[Module Systems](/knowledges/4.%20module-systems)** - ES6+ modules
-- **[React](/knowledges/5.%20react)** - Component architecture
-- **[TypeScript](/knowledges/6.%20typescript)** - Type safety
-- **[Bundlers](/knowledges/7.%20bundler)** - Build tools evolution
-- **[Micro-Frontends](/knowledges/8.%20microfrontend)** - Scalable architectures
+- [Web developer TODO list](/knowledges/0.%20web-developer-todo) — a checklist of what to know
+- [Loading a website](/knowledges/1.%20loading-a-website), [JavaScript execution](/knowledges/2.%20javascript-execution), [web performance](/knowledges/3.%20web-performance)
+- [Module systems](/knowledges/4.%20module-systems), [React](/knowledges/5.%20react), [TypeScript](/knowledges/6.%20typescript), [bundlers](/knowledges/7.%20bundler)
+- [Rendering strategies](/knowledges/9.%20rendering-strategies), [micro-frontends](/knowledges/microfrontend), [Real DOM vs Shadow DOM vs Virtual DOM](/knowledges/DOM-comparison)
+- [Security fundamentals](/knowledges/Security%20Fundamentals), [authentication vs authorization](/knowledges/Authentication-vs-authorization)
 
-### 🔒 Security
+### 💬 Interview questions
 
-- **[Security Fundamentals](/knowledges/Security%20Fundamentals)** - Core security concepts
-- **[Authentication vs Authorization](/knowledges/Authentication-vs-authorization)** - Identity and access control
+Answers grouped by topic, plus behavioral questions and scenario-based frontend problems. Start from the [overview](/interview-questions/) or jump straight to a topic.
 
-### 🔬 Research & Comparisons
+- [React](/interview-questions/react), [JavaScript](/interview-questions/javascript), [TypeScript](/interview-questions/typescript)
+- [Node.js](/interview-questions/nodejs), [HTML & CSS](/interview-questions/htmlcss), [network & security](/interview-questions/network-and-security)
+- [Behavioral questions](/interview-questions/behavioral-questions), [frontend scenarios](/interview-questions/frontend-scenarios)
 
-- **[Webpack vs Vite](/knowledges/fun-research/webpack-vs-vite)** - Modern bundler comparison
+### 🧮 Algorithms and data structures
 
-### 🎯 Practice Areas
+Technique guides with templates, and the solutions themselves, readable on site and runnable locally with `node <file>`.
 
-- **[Questions](/interview-questions/resources/interview-questions)** - Interview Questions
+- [Algorithms overview](/codespaces/algorithms/) and [time complexity](/codespaces/algorithms/complexity)
+- [Backtracking](/codespaces/algorithms/Backtracking/), [binary search](/codespaces/algorithms/Binary%20Search/), [dynamic programming](/codespaces/algorithms/DynamicProgram/)
+- [Graphs and matrices](/codespaces/algorithms/Graphs%20and%20matrices/), [heaps](/codespaces/algorithms/Heap/), [sorting](/codespaces/algorithms/Sortings/), [strings](/codespaces/algorithms/Strings/)
+- [Sliding window](/codespaces/algorithms/Sliding%20Window/), [multi pointers](/codespaces/algorithms/Multi%20Pointers/), [merge intervals](/codespaces/algorithms/MergeInterval/)
 
 ---
 

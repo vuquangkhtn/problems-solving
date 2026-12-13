@@ -1,6 +1,6 @@
 // https://leetcode.com/problems/pacific-atlantic-water-flow/description/
 
-function pacificAtlantic(heights: number[][]): number[][] {
+export function pacificAtlantic(heights: number[][]): number[][] {
   const m = heights.length;
   const n = heights[0].length;
 
@@ -16,8 +16,9 @@ function pacificAtlantic(heights: number[][]): number[][] {
   const pacificReachable = Array.from(new Array(m), () => new Array(n).fill(false));
   const atlanticReachable = Array.from(new Array(m), () => new Array(n).fill(false));
 
-  const isInvalid = (row, col) => heights[row] === undefined || heights[row][col] === undefined;
-  const dfs = (reachable, row, col, prevHeight = 0) => {
+  const isInvalid = (row: number, col: number) =>
+    heights[row] === undefined || heights[row][col] === undefined;
+  const dfs = (reachable: boolean[][], row: number, col: number, prevHeight = 0) => {
     if (isInvalid(row, col) || heights[row][col] < prevHeight || reachable[row][col]) {
       return;
     }

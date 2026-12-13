@@ -52,17 +52,18 @@ Binary search is a **divide-and-conquer** algorithm that efficiently finds a tar
 ### 2. Boundary Handling
 
 **Critical Points:**
+
 - **Mid calculation**: Use `left + (right - left) / 2` to avoid overflow
 - **Loop condition**: `left <= right` vs `left < right`
 - **Update strategy**: `left = mid + 1` vs `left = mid`
 
 ### 3. Variant Types
 
-| Type | Purpose | Loop Condition | Update Rule |
-|------|---------|----------------|-------------|
-| **Classic** | Find exact match | `left <= right` | `left = mid + 1`, `right = mid - 1` |
-| **Left Bound** | Find first occurrence | `left < right` | `left = mid + 1`, `right = mid` |
-| **Right Bound** | Find last occurrence | `left < right` | `left = mid`, `right = mid - 1` |
+| Type            | Purpose               | Loop Condition  | Update Rule                         |
+| --------------- | --------------------- | --------------- | ----------------------------------- |
+| **Classic**     | Find exact match      | `left <= right` | `left = mid + 1`, `right = mid - 1` |
+| **Left Bound**  | Find first occurrence | `left < right`  | `left = mid + 1`, `right = mid`     |
+| **Right Bound** | Find last occurrence  | `left < right`  | `left = mid`, `right = mid - 1`     |
 
 ## When to Use Binary Search
 
@@ -98,55 +99,63 @@ Binary search is a **divide-and-conquer** algorithm that efficiently finds a tar
 ## Common Patterns
 
 ### Pattern 1: Classic Search
+
 ```typescript
 // Find exact target in sorted array
 function search(nums: number[], target: number): number {
-    let left = 0, right = nums.length - 1;
-    
-    while (left <= right) {
-        const mid = left + Math.floor((right - left) / 2);
-        if (nums[mid] === target) return mid;
-        else if (nums[mid] < target) left = mid + 1;
-        else right = mid - 1;
-    }
-    return -1;
+  let left = 0,
+    right = nums.length - 1;
+
+  while (left <= right) {
+    const mid = left + Math.floor((right - left) / 2);
+    if (nums[mid] === target) return mid;
+    else if (nums[mid] < target) left = mid + 1;
+    else right = mid - 1;
+  }
+  return -1;
 }
 ```
 
 ### Pattern 2: Find Boundaries
+
 ```typescript
 // Find first position where condition is true
 function findFirst(nums: number[], target: number): number {
-    let left = 0, right = nums.length - 1;
-    let result = -1;
-    
-    while (left <= right) {
-        const mid = left + Math.floor((right - left) / 2);
-        if (nums[mid] >= target) {
-            result = mid;
-            right = mid - 1; // Continue searching left
-        } else {
-            left = mid + 1;
-        }
+  let left = 0,
+    right = nums.length - 1;
+  let result = -1;
+
+  while (left <= right) {
+    const mid = left + Math.floor((right - left) / 2);
+    if (nums[mid] >= target) {
+      result = mid;
+      right = mid - 1; // Continue searching left
+    } else {
+      left = mid + 1;
     }
-    return result;
+  }
+  return result;
 }
 ```
 
 ### Pattern 3: Binary Search on Answer
+
 ```typescript
 // Find minimum value that satisfies condition
-function binarySearchAnswer(condition: (x: number) => boolean, 
-                          left: number, right: number): number {
-    while (left < right) {
-        const mid = left + Math.floor((right - left) / 2);
-        if (condition(mid)) {
-            right = mid;
-        } else {
-            left = mid + 1;
-        }
+function binarySearchAnswer(
+  condition: (x: number) => boolean,
+  left: number,
+  right: number
+): number {
+  while (left < right) {
+    const mid = left + Math.floor((right - left) / 2);
+    if (condition(mid)) {
+      right = mid;
+    } else {
+      left = mid + 1;
     }
-    return left;
+  }
+  return left;
 }
 ```
 
@@ -155,6 +164,7 @@ function binarySearchAnswer(condition: (x: number) => boolean,
 ### 🎯 Problem Recognition
 
 **Look for these keywords:**
+
 - "sorted array"
 - "find target"
 - "first/last occurrence"
@@ -185,15 +195,15 @@ function binarySearchAnswer(condition: (x: number) => boolean,
 ```typescript
 // Test cases to always consider:
 const testCases = [
-    { nums: [], target: 1 },           // Empty array
-    { nums: [1], target: 1 },          // Single element (found)
-    { nums: [1], target: 2 },          // Single element (not found)
-    { nums: [1,2,3], target: 2 },      // Middle element
-    { nums: [1,2,3], target: 1 },      // First element
-    { nums: [1,2,3], target: 3 },      // Last element
-    { nums: [1,2,3], target: 0 },      // Before range
-    { nums: [1,2,3], target: 4 },      // After range
-    { nums: [1,1,1], target: 1 },      // Duplicates
+  { nums: [], target: 1 }, // Empty array
+  { nums: [1], target: 1 }, // Single element (found)
+  { nums: [1], target: 2 }, // Single element (not found)
+  { nums: [1, 2, 3], target: 2 }, // Middle element
+  { nums: [1, 2, 3], target: 1 }, // First element
+  { nums: [1, 2, 3], target: 3 }, // Last element
+  { nums: [1, 2, 3], target: 0 }, // Before range
+  { nums: [1, 2, 3], target: 4 }, // After range
+  { nums: [1, 1, 1], target: 1 }, // Duplicates
 ];
 ```
 
@@ -202,12 +212,14 @@ const testCases = [
 This directory contains the following problem solutions:
 
 ### TypeScript Solutions
+
 - **[Find First and Last Position](./find-first-and-last-position-of-element-in-sorted-array.ts)** - Find target boundaries in sorted array
 - **[Find Minimum in Rotated Sorted Array](./find-minimum-in-rotated-sorted-array.ts)** - Find minimum element in rotated array
 - **[Fruit Basket](./fruit-basket.ts)** - Binary search application problem
 - **[Search in Rotated Sorted Array](./search-in-rotated-sorted-array.ts)** - Search target in rotated sorted array
 
 ### Documentation
+
 - **[Templates](./templates.md)** - Binary search code templates and patterns
 
 ## Common Binary Search Problems
@@ -223,29 +235,32 @@ This directory contains the following problem solutions:
 ## Practice Problems
 
 ### 🟢 Easy
+
 - [Binary Search](./search-in-rotated-sorted-array.ts)
 - [Search Insert Position](https://leetcode.com/problems/search-insert-position/)
 - [First Bad Version](https://leetcode.com/problems/first-bad-version/)
 
 ### 🟡 Medium
+
 - [Find First and Last Position](./find-first-and-last-position-of-element-in-sorted-array.ts)
 - [Search in Rotated Sorted Array](./search-in-rotated-sorted-array.ts)
 - [Find Minimum in Rotated Sorted Array](./find-minimum-in-rotated-sorted-array.ts)
 - [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/)
 
 ### 🔴 Hard
+
 - [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
 - [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/)
 - [Kth Smallest Element in Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)
 
 ## Time & Space Complexity
 
-| Operation | Time | Space | Notes |
-|-----------|------|-------| ----- |
-| **Classic Search** | O(log n) | O(1) | Iterative implementation |
-| **Recursive Search** | O(log n) | O(log n) | Due to call stack |
-| **Range Search** | O(log n) | O(1) | Find start + end positions |
-| **2D Matrix Search** | O(log(m×n)) | O(1) | Treat as 1D array |
+| Operation            | Time        | Space    | Notes                      |
+| -------------------- | ----------- | -------- | -------------------------- |
+| **Classic Search**   | O(log n)    | O(1)     | Iterative implementation   |
+| **Recursive Search** | O(log n)    | O(log n) | Due to call stack          |
+| **Range Search**     | O(log n)    | O(1)     | Find start + end positions |
+| **2D Matrix Search** | O(log(m×n)) | O(1)     | Treat as 1D array          |
 
 ## Resources
 

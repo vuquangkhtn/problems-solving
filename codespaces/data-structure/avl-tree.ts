@@ -41,12 +41,15 @@ export class AVLTree<T> {
     if (comparator) {
       this.comparator = comparator;
     } else {
-      // default comparator supports numbers and strings
-      this.comparator = ((a: any, b: any) => {
-        if (a < b) return -1;
-        if (a > b) return 1;
+      // default comparator supports numbers and strings; the runtime comparison
+      // is generic, so values are compared without compile-time type knowledge.
+      this.comparator = (a, b) => {
+        const x = a as unknown as number;
+        const y = b as unknown as number;
+        if (x < y) return -1;
+        if (x > y) return 1;
         return 0;
-      }) as (a: T, b: T) => number;
+      };
     }
   }
 

@@ -49,9 +49,6 @@ function twoPluses(grid) {
     return new Set(coords.map((coord) => JSON.stringify(coord)));
   };
 
-  // Helper to get set size
-  const setSize = (set) => set.size;
-
   // Helper to check if two sets are disjoint (no common elements)
   const isDisjoint = (setA, setB) => {
     for (const item of setA) {
@@ -111,13 +108,14 @@ function twoPluses(grid) {
 }
 
 function main() {
-  const ws = fs.createWriteStream(process.env.OUTPUT_PATH);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.cjs < input` works.
+  const ws = process.env.OUTPUT_PATH
+    ? fs.createWriteStream(process.env.OUTPUT_PATH)
+    : process.stdout;
 
   const firstMultipleInput = readLine().replace(/\s+$/g, '').split(' ');
 
   const n = parseInt(firstMultipleInput[0], 10);
-
-  const m = parseInt(firstMultipleInput[1], 10);
 
   let grid = [];
 

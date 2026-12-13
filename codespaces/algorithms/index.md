@@ -10,11 +10,11 @@ Welcome to the comprehensive algorithms and data structures section! This collec
 - **[Backtracking](./Backtracking/)** - Systematic exploration of solution spaces
 - **[Binary Search](./Binary%20Search/)** - Efficient searching in sorted arrays
 - **[Dynamic Programming](./DynamicProgram/)** - Optimization through memoization
-- **[Greedy](./Greedy/)** - Local optimization strategies
+- **[Greedy](/source/codespaces/algorithms/Greedy/jump-game-2)** - Local optimization strategies
 
 ### Data Structures
 
-- **[Binary Tree Traversal](./Binary%20Tree%20Traversal/)** - Tree navigation techniques
+- **[Binary Tree Traversal](./Binary%20Tree%20Traversal/tempates.md)** - Tree navigation techniques
 - **[Heap](./Heap/)** - Priority queue implementations
 - **[Graphs and Matrices](./Graphs%20and%20matrices/)** - Graph algorithms and matrix operations
 
@@ -25,19 +25,18 @@ Welcome to the comprehensive algorithms and data structures section! This collec
 - **[Multi Pointers](./Multi%20Pointers/)** - Two-pointer and multi-pointer techniques
 - **[Merge Interval](./MergeInterval/)** - Interval manipulation problems
 - **[Next Greater Element](./Next%20Greater%20Element/)** - Stack-based solutions
-- **[Prefix Sum](./Prefix%20Sum/)** - Cumulative sum techniques
+- **[Prefix Sum](/source/codespaces/algorithms/Prefix%20Sum/subarray-sum-equals-k)** - Cumulative sum techniques
 
 ### Specialized Topics
 
 - **[Strings](./Strings/)** - String manipulation algorithms
 - **[Sortings](./Sortings/)** - Various sorting algorithms
-- **[Search](./Search/)** - Advanced search techniques
-- **[Implementation](./Implementation/)** - Complex implementation problems
-- **[Constructive Algo](./Constructive%20Algo/)** - Constructive algorithms
+- **[Search](/source/codespaces/algorithms/Search/Pairs)** - Advanced search techniques
+- **[Constructive Algo](/source/codespaces/algorithms/Constructive%20Algo/New%20Year%20Chaos)** - Constructive algorithms
 
 ### Utilities
 
-- **[Utils](./utils/)** - Helper functions and common utilities
+- **[Utils](/source/codespaces/algorithms/utils/tree-node)** - Helper functions and common utilities
 
 ## How to Use This Section
 

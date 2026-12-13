@@ -2,7 +2,7 @@
 // https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/
 // Difficulty: Medium
 
-function searchRange(nums: number[], target: number): number[] {
+export function searchRange(nums: number[], target: number): number[] {
   const result = [-1, -1];
 
   // rightmost
@@ -23,7 +23,7 @@ function searchRange(nums: number[], target: number): number[] {
   }
 
   // leftmost
-  (left = 0), (right = result[1]);
+  ((left = 0), (right = result[1]));
   while (left <= right) {
     const mid = left + Math.floor((right - left) / 2);
 

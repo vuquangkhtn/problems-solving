@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -35,20 +36,20 @@ interface KeyPair {
   [key: string]: number;
 }
 
-function steadyGene(gene: string): number {
+export function steadyGene(gene: string): number {
   // Write your code here
   if (gene.length % 4 !== 0) return -1;
 
-  const geneCount: KeyPair = gene.split('').reduce((acc, val) => {
+  const geneCount: KeyPair = gene.split('').reduce<Record<string, number>>((acc, val) => {
     if (!acc[val]) {
       acc[val] = 0;
     }
     acc[val]++;
     return acc;
-  }, {} as any);
+  }, {});
 
   const hasMatchedRequirements = (currentCount: KeyPair, requirements: KeyPair): boolean => {
-    for (let key in requirements) {
+    for (const key in requirements) {
       if (requirements[key] > currentCount[key]) {
         return false;
       }
@@ -72,8 +73,8 @@ function steadyGene(gene: string): number {
     right = 0,
     min = gene.length;
   const count: KeyPair = { A: 0, G: 0, C: 0, T: 0 };
-  while (left <= right && right < gene.length) {
-    // console.log(hasMatchedRequirements(count, requirements), count)
+  // Once `right` reaches the end, keep shrinking: the smallest window may end at the last character.
+  while (left <= right && (right < gene.length || hasMatchedRequirements(count, requirements))) {
     if (!hasMatchedRequirements(count, requirements)) {
       count[gene[right]] = (count[gene[right]] || 0) + 1;
       right++;
@@ -89,9 +90,12 @@ function steadyGene(gene: string): number {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
-
-  const n: number = parseInt(readLine().trim(), 10);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
+  // The first line only states n, which the next line already implies; it still has to be consumed.
+  readLine();
 
   const gene: string = readLine();
 

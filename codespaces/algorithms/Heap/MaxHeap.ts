@@ -1,46 +1,46 @@
 // https://www.geeksforgeeks.org/javascript/max-heap-in-javascript/
 
-class MaxHeap {
+export class MaxHeap {
   heap: number[] = [];
   constructor() {}
 
   // Helper Methods
-  getLeftChildIndex(parentIndex) {
+  getLeftChildIndex(parentIndex: number) {
     return 2 * parentIndex + 1;
   }
-  getRightChildIndex(parentIndex) {
+  getRightChildIndex(parentIndex: number) {
     return 2 * parentIndex + 2;
   }
 
-  getParentIndex(childIndex) {
+  getParentIndex(childIndex: number) {
     return Math.floor((childIndex - 1) / 2);
   }
 
-  hasLeftChild(index) {
+  hasLeftChild(index: number) {
     return this.getLeftChildIndex(index) < this.heap.length;
   }
 
-  hasRightChild(index) {
+  hasRightChild(index: number) {
     return this.getRightChildIndex(index) < this.heap.length;
   }
 
-  hasParent(index) {
+  hasParent(index: number) {
     return this.getParentIndex(index) >= 0;
   }
 
-  leftChild(index) {
+  leftChild(index: number) {
     return this.heap[this.getLeftChildIndex(index)];
   }
 
-  rightChild(index) {
+  rightChild(index: number) {
     return this.heap[this.getRightChildIndex(index)];
   }
 
-  parent(index) {
+  parent(index: number) {
     return this.heap[this.getParentIndex(index)];
   }
 
-  swap(indexOne, indexTwo) {
+  swap(indexOne: number, indexTwo: number) {
     const temp = this.heap[indexOne];
     this.heap[indexOne] = this.heap[indexTwo];
     this.heap[indexTwo] = temp;
@@ -97,8 +97,8 @@ class MaxHeap {
   }
 
   printHeap() {
-    var heap = ` ${this.heap[0]} `;
-    for (var i = 1; i < this.heap.length; i++) {
+    let heap = ` ${this.heap[0]} `;
+    for (let i = 1; i < this.heap.length; i++) {
       heap += ` ${this.heap[i]} `;
     }
     console.log(heap);
@@ -109,7 +109,7 @@ class MaxHeap {
  * Usage Example
  */
 // Creating the Heap
-var heap = new MaxHeap();
+const heap = new MaxHeap();
 
 // Adding The Elements
 heap.add(10);

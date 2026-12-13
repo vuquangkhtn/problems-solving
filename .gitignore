@@ -86,3 +86,6 @@ pids
 
 # AI Code Review temporary files
 .ai-code-review/
+
+# Pages generated from the solution files by .vitepress/sources.mjs (one per source file)
+/source/

@@ -1,9 +1,9 @@
 // https://leetcode.com/problems/arithmetic-slices/?envType=problem-list-v2&envId=dynamic-programming
 
-function numberOfArithmeticSlices(nums: number[]): number {
+export function numberOfArithmeticSlices(nums: number[]): number {
   if (nums.length < 3) return 0;
 
-  const dp = new Array(nums.length).fill(0);
+  const dp: number[] = new Array(nums.length).fill(0);
 
   for (let i = 2; i < nums.length; i++) {
     dp[i] = dp[i - 1];

@@ -1,5 +1,5 @@
 // LeetCode Problem: https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/
-import { TreeNode } from '../utils/tree-node';
+import { TreeNode } from '../utils/tree-node.ts';
 /**
  * Definition for a binary tree node.
  * class TreeNode {
@@ -14,7 +14,7 @@ import { TreeNode } from '../utils/tree-node';
  * }
  */
 
-function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
+export function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
   /**
     preorder: node -> left -> right
     inorder: left -> node -> right

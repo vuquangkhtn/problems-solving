@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -32,17 +33,17 @@ function readLine(): string {
  * The function accepts STRING s as parameter.
  */
 
-function isValid(s: string): string {
+export function isValid(s: string): string {
   // Write your code here
-  let charCount = new Array('z'.charCodeAt(0) - 'a'.charCodeAt(0)).fill(0);
+  const charCount: number[] = new Array('z'.charCodeAt(0) - 'a'.charCodeAt(0) + 1).fill(0);
 
   // count the frequency of character / 0(n)
-  for (let char of s) {
+  for (const char of s) {
     const code = char.charCodeAt(0) - 'a'.charCodeAt(0);
     charCount[code]++;
   }
 
-  const uniqCount = {} as any;
+  const uniqCount: Record<string, number> = {};
 
   for (let i = 0; i < charCount.length; i++) {
     if (charCount[i] === 0) continue;
@@ -50,9 +51,8 @@ function isValid(s: string): string {
     uniqCount[charCount[i]] = (uniqCount[charCount[i]] || 0) + 1;
   }
 
-  const entries: Array<[number, number]> = Object.entries(uniqCount) as any;
+  const entries: Array<[string, number]> = Object.entries(uniqCount);
 
-  console.log(entries);
   if (entries.length === 1) return 'YES';
 
   if (entries.length === 2) {
@@ -80,7 +80,10 @@ function isValid(s: string): string {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const s: string = readLine();
 

@@ -3,7 +3,7 @@
 // Time Complexity: O(log n)
 // Space Complexity: O(1)
 
-function search(nums: number[], target: number): number {
+export function search(nums: number[], target: number): number {
   let left = 0,
     right = nums.length - 1;
 

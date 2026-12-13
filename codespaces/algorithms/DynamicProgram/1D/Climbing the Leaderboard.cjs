@@ -94,16 +94,19 @@ function climbingLeaderboard(ranked, player) {
 }
 
 function main() {
-  const ws = fs.createWriteStream(process.env.OUTPUT_PATH);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.cjs < input` works.
+  const ws = process.env.OUTPUT_PATH
+    ? fs.createWriteStream(process.env.OUTPUT_PATH)
+    : process.stdout;
 
-  const rankedCount = parseInt(readLine().trim(), 10);
+  readLine(); // ranked count (unused)
 
   const ranked = readLine()
     .replace(/\s+$/g, '')
     .split(' ')
     .map((rankedTemp) => parseInt(rankedTemp, 10));
 
-  const playerCount = parseInt(readLine().trim(), 10);
+  readLine(); // player count (unused)
 
   const player = readLine()
     .replace(/\s+$/g, '')

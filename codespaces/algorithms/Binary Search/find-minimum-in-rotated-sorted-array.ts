@@ -4,7 +4,7 @@
 // Binary Search
 // Difficulty: Medium
 
-function findMin(nums: number[]): number {
+export function findMin(nums: number[]): number {
   let left = 0,
     right = nums.length - 1;
 

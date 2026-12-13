@@ -27,7 +27,7 @@ function readLine(): string {
  *
  * The function accepts INTEGER n as parameter.
  */
-function extraLongFactorials(n: number): void {
+export function extraLongFactorials(n: number): void {
   // Write your code here
   let result = BigInt(1);
   for (let i = 1; i <= n; i++) {

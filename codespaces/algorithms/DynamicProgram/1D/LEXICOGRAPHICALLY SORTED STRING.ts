@@ -161,8 +161,8 @@ function findLISAndRemovals(s: string): { lis: string; removals: string[]; count
   }
 
   // Find the ending position of LIS
-  let maxLength = Math.max(...dp);
-  let endIndex = dp.indexOf(maxLength);
+  const maxLength = Math.max(...dp);
+  const endIndex = dp.indexOf(maxLength);
 
   // Reconstruct LIS
   const lisIndices: number[] = [];

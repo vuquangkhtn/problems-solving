@@ -115,14 +115,14 @@ CSS animations are generally more performant than JavaScript animations because 
 
 <!-- id: I=(rs!mcK2, noteType: Basic-66869 -->
 
-`div p`: Selects all <p> elements inside <div> elements
-`p.intro`: Selects all <p> elements with class="intro"
+`div p`: Selects all `<p>` elements inside `<div>` elements
+`p.intro`: Selects all `<p>` elements with class="intro"
 `#firstname`: Selects the element with id="firstname"
 `.name1.name2`: Selects elements with both name1 and name2 classes
 `.name1 .name2`: Selects descendants with name2 under an element with name1
-`div > p`: Selects <p> elements whose parent is a <div>
-`div + p`: Selects the first <p> immediately after a <div>
-`p ~ ul`: Selects all <ul> elements placed after a <p>
+`div > p`: Selects `<p>` elements whose parent is a `<div>`
+`div + p`: Selects the first `<p>` immediately after a `<div>`
+`p ~ ul`: Selects all `<ul>` elements placed after a `<p>`
 
 Reference: [CSS Selectors Reference](https://www.w3schools.com/cssref/css_selectors.php)
 

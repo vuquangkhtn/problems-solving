@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -38,7 +39,7 @@ interface IKeyPair {
  *  3. INTEGER k
  */
 
-function highestValuePalindrome(s: string, n: number, k: number): string {
+export function highestValuePalindrome(s: string, _n: number, k: number): string {
   // Write your code here
   const nums = s.split('').map(Number);
   const scannedIndexes: IKeyPair = {};
@@ -65,7 +66,7 @@ function highestValuePalindrome(s: string, n: number, k: number): string {
   if (k === 0) return nums.join('');
   // console.log(scannedIndexes)
   // transform left <> right
-  (left = 0), (right = nums.length - 1);
+  ((left = 0), (right = nums.length - 1));
   while (left < right) {
     let neededK = 2;
     if (nums[left] === 9 || scannedIndexes[left]) {
@@ -95,7 +96,10 @@ function highestValuePalindrome(s: string, n: number, k: number): string {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const firstMultipleInput: string[] = readLine().replace(/\s+$/g, '').split(' ');
 

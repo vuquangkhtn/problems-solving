@@ -1,8 +1,8 @@
 // https://leetcode.com/problems/jump-game/
 
 // not optimal - refer greedy algo
-function canJump(nums: number[]): boolean {
-  const dp = new Array(nums.length).fill(false);
+export function canJump(nums: number[]): boolean {
+  const dp: boolean[] = new Array(nums.length).fill(false);
 
   dp[0] = true;
   for (let i = 1; i < nums.length; i++) {

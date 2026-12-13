@@ -212,7 +212,6 @@ dp[i][k][1] = Math.max(
 **Step 2 - State Definition Process:**
 
 1. **What do I need to know?**
-
    - How much of s1 I've used: index i
    - How much of s2 I've used: index j
    - How much of s3 I've formed: i + j (derivable)
@@ -224,7 +223,6 @@ dp[i][k][1] = Math.max(
 **Step 3 - Recurrence Relation Process:**
 
 1. **What choices do I have at dp[i][j]?**
-
    - Take next character from s1 (if available and matches s3[i+j-1])
    - Take next character from s2 (if available and matches s3[i+j-1])
 

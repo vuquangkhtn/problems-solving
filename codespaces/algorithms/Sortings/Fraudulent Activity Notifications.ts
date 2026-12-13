@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -34,7 +35,7 @@ function readLine(): string {
  *  2. INTEGER d
  */
 
-function activityNotifications(expenditure: number[], d: number): number {
+export function activityNotifications(expenditure: number[], d: number): number {
   if (expenditure.length <= d) return 0;
 
   let notifications = 0;
@@ -88,11 +89,12 @@ function getMedianFromCount(count: number[], d: number): number {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const firstMultipleInput: string[] = readLine().replace(/\s+$/g, '').split(' ');
-
-  const n: number = parseInt(firstMultipleInput[0], 10);
 
   const d: number = parseInt(firstMultipleInput[1], 10);
 

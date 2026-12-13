@@ -2,43 +2,44 @@
 
 'use strict';
 
-const fs = require('fs');
+import * as fs from 'fs';
+import type { Writable } from 'stream';
 
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
 let inputString = '';
+let inputLines: string[] = [];
 let currentLine = 0;
 
-process.stdin.on('data', function (inputStdin) {
+process.stdin.on('data', function (inputStdin: string): void {
   inputString += inputStdin;
 });
 
-process.stdin.on('end', function () {
-  inputString = inputString.split('\n');
+process.stdin.on('end', function (): void {
+  inputLines = inputString.split('\n');
+  inputString = '';
 
   main();
 });
 
-function readLine() {
-  return inputString[currentLine++];
+function readLine(): string {
+  return inputLines[currentLine++];
 }
 
-function getAllSubstrings(str) {
-  let i,
-    j,
-    result = [];
+function getAllSubstrings(str: string): string[] {
+  const result: string[] = [];
 
-  for (i = 0; i < str.length; i++) {
-    for (j = i + 1; j < str.length + 1; j++) {
+  for (let i = 0; i < str.length; i++) {
+    for (let j = i + 1; j < str.length + 1; j++) {
       result.push(str.slice(i, j));
     }
   }
   return result;
 }
 
-function isAnagram(str1, str2) {
-  const hist = {};
+function isAnagram(str1: string, str2: string): boolean {
+  const hist: Record<string, number> = {};
 
   for (let i = 0; i < str1.length; i++) {
     const char = str1[i];
@@ -61,7 +62,7 @@ function isAnagram(str1, str2) {
   return true;
 }
 
-function countAnagrams(currentIndex, arr) {
+function countAnagrams(currentIndex: number, arr: string[]): number {
   const currentElement = arr[currentIndex];
   const arrRest = arr.slice(currentIndex + 1);
   let counter = 0;
@@ -82,7 +83,7 @@ function countAnagrams(currentIndex, arr) {
  * The function accepts STRING s as parameter.
  */
 
-function sherlockAndAnagrams(s) {
+export function sherlockAndAnagrams(s: string): number {
   const duplicatesCount = s.split('').filter((v, i) => s.indexOf(v) !== i).length;
 
   if (!duplicatesCount) return 0;
@@ -98,7 +99,10 @@ function sherlockAndAnagrams(s) {
 }
 
 function main() {
-  const ws = fs.createWriteStream(process.env.OUTPUT_PATH);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? fs.createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const q = parseInt(readLine().trim(), 10);
 

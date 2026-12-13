@@ -1,9 +1,9 @@
 // https://leetcode.com/problems/edit-distance/
 
 // Recursive With Memoization
-function minDistance(word1: string, word2: string): number {
-  const memo = new Map();
-  const helper = (i = 0, j = 0) => {
+export function minDistance(word1: string, word2: string): number {
+  const memo = new Map<string, number>();
+  const helper = (i: number = 0, j: number = 0): number => {
     // Create unique key for this subproblem
     const key = `${i},${j}`;
 
@@ -11,13 +11,13 @@ function minDistance(word1: string, word2: string): number {
       return memo.get(key)!;
     }
 
-    let result = 0;
+    let result: number;
     if (i === word1.length) {
-      result = word2.length - j;
+      return word2.length - j;
     }
 
     if (j === word2.length) {
-      result = word1.length - i;
+      return word1.length - i;
     }
 
     if (word1[i] === word2[j]) {
@@ -37,8 +37,10 @@ function minDistance(word1: string, word2: string): number {
 }
 
 // Dynamic Programming
-function minDistanceDP(word1: string, word2: string): number {
-  const dp = Array.from({ length: word1.length + 1 }, () => Array(word2.length + 1).fill(0));
+export function minDistanceDP(word1: string, word2: string): number {
+  const dp: number[][] = Array.from({ length: word1.length + 1 }, () =>
+    Array(word2.length + 1).fill(0)
+  );
 
   for (let i = 0; i <= word1.length; i++) {
     for (let j = 0; j <= word2.length; j++) {

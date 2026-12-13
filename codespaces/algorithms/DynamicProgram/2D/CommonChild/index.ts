@@ -1,11 +1,13 @@
 'use strict';
 
-import fs from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
 let inputString = '';
+let inputLines: string[] = [];
 let currentLine = 0;
 
 process.stdin.on('data', function (inputStdin) {
@@ -13,13 +15,14 @@ process.stdin.on('data', function (inputStdin) {
 });
 
 process.stdin.on('end', function () {
-  inputString = inputString.split('\n');
+  inputLines = inputString.split('\n');
+  inputString = '';
 
   main();
 });
 
-function readLine() {
-  return inputString[currentLine++];
+function readLine(): string {
+  return inputLines[currentLine++];
 }
 
 /*
@@ -49,7 +52,7 @@ function readLine() {
  * Time Complexity: O(m * n) where m and n are lengths of the strings
  * Space Complexity: O(m * n)
  */
-function commonChild(s1, s2) {
+export function commonChild(s1: string, s2: string): number {
   // Write your code here
   const m = s1.length;
   const n = s2.length;
@@ -77,7 +80,10 @@ function commonChild(s1, s2) {
 }
 
 function main() {
-  const ws = fs.createWriteStream(process.env.OUTPUT_PATH);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const s1 = readLine();
 

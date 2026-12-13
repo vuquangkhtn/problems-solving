@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -70,7 +71,7 @@ const NUMBER_STR: KeyPair = {
   29: 'twenty nine',
 };
 
-function timeInWords(h: number, m: number): string {
+export function timeInWords(h: number, m: number): string {
   // Write your code here
   // o'clock
   if (m === 0) {
@@ -96,7 +97,10 @@ function timeInWords(h: number, m: number): string {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const h: number = parseInt(readLine().trim(), 10);
 

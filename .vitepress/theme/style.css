@@ -1,0 +1,152 @@
+/* Layout: the guides carry long code blocks and wide tables, so give the text a little more room. */
+:root {
+  --vp-layout-max-width: 1440px;
+}
+
+.VPDoc .content-container {
+  max-width: 776px;
+}
+
+.VPDoc .vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+/* Home: keep the hero to two lines instead of four at desktop widths. */
+@media (min-width: 960px) {
+  .VPHero .main {
+    max-width: 660px;
+  }
+
+  .VPHero .name {
+    font-size: clamp(2.4rem, 4.5vw, 3rem);
+  }
+
+  .VPHero .text {
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  }
+}
+
+/* Feature cards: clickable ones should feel like links. */
+.VPFeature:has(.link-text) {
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+
+.VPFeature:has(.link-text):hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-soft-up, var(--vp-c-bg-soft));
+}
+
+.VPFeature:has(.link-text):hover .link-text {
+  color: var(--vp-c-brand-1);
+}
+
+/* Solution pages: the links under the title are navigation, so show them as chips. */
+.source-page .vp-doc ul:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.source-page .vp-doc ul:first-of-type a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.source-page .vp-doc ul:first-of-type a:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.source-page .edit-link {
+  display: none;
+}
+
+/* 404: the default theme's quote is replaced with a way back. */
+.not-found {
+  padding: 96px 24px 64px;
+  text-align: center;
+}
+
+.not-found .code {
+  margin: 0;
+  background: var(--vp-c-bg-soft);
+  border-radius: 8px;
+  color: var(--vp-c-text-1);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-block;
+  padding: 16px 24px;
+}
+
+.not-found .title {
+  margin: 32px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--vp-c-text-1);
+}
+
+.not-found .lead {
+  margin: 16px 0 0;
+  color: var(--vp-c-text-2);
+}
+
+.not-found .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found .links a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.not-found .links a:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.not-found .hint {
+  margin: 32px 0 0;
+  color: var(--vp-c-text-3);
+  font-size: 14px;
+}
+
+.not-found kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+}

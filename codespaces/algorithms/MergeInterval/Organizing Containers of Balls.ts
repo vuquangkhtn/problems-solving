@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -32,7 +33,7 @@ function readLine(): string {
  * The function accepts 2D_INTEGER_ARRAY container as parameter.
  */
 
-function organizingContainers(container: number[][]): string {
+export function organizingContainers(container: number[][]): string {
   // Write your code here
   const CONTAINER_LENGTH = container.length;
   const TYPE_LENGTH = container[0].length;
@@ -61,14 +62,17 @@ function organizingContainers(container: number[][]): string {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const q: number = parseInt(readLine().trim(), 10);
 
   for (let qItr: number = 0; qItr < q; qItr++) {
     const n: number = parseInt(readLine().trim(), 10);
 
-    let container: number[][] = Array(n);
+    const container: number[][] = Array(n);
 
     for (let i: number = 0; i < n; i++) {
       container[i] = readLine()

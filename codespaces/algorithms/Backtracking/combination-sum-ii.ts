@@ -4,12 +4,12 @@ interface KeyPair {
   [key: string]: number;
 }
 
-function combinationSum2(candidates: number[], target: number): number[][] {
+export function combinationSum2(candidates: number[], target: number): number[][] {
   const result: number[][] = [];
 
-  const getSum = (arr) => arr.reduce((acc, val) => acc + val, 0);
-  const indexed = new Set();
-  const backtracking = (start, arr: number[] = []) => {
+  const getSum = (arr: number[]) => arr.reduce((acc, val) => acc + val, 0);
+  const indexed = new Set<string>();
+  const backtracking = (start: number, arr: number[] = []) => {
     const key = JSON.stringify(
       arr.reduce<KeyPair>((acc, val) => {
         if (!acc[val]) acc[val] = 0;

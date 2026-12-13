@@ -2,7 +2,7 @@
 // Illustration of the problem: https://www.youtube.com/watch?v=dJ7sWiOoK7g
 // Complextity: O(n^2) time, O(n) space
 
-function jump(nums: number[]): number {
+export function jump(nums: number[]): number {
   let step = 0;
 
   let left = 0,

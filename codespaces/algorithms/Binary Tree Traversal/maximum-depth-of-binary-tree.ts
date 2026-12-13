@@ -1,5 +1,5 @@
 // https://leetcode.com/problems/maximum-depth-of-binary-tree/description/
-import { TreeNode } from '../utils/tree-node';
+import { TreeNode } from '../utils/tree-node.ts';
 
 /**
  * Definition for a binary tree node.
@@ -15,8 +15,8 @@ import { TreeNode } from '../utils/tree-node';
  * }
  */
 
-function maxDepth(root: TreeNode | null): number {
-  const helper = (node) => {
+export function maxDepth(root: TreeNode | null): number {
+  const helper = (node: TreeNode | null): number => {
     if (!node) {
       return 0;
     }

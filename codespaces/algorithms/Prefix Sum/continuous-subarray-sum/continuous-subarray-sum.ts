@@ -1,6 +1,6 @@
 // https://leetcode.com/problems/continuous-subarray-sum/description/
 
-function checkSubarraySum(nums: number[], k: number): boolean {
+export function checkSubarraySum(nums: number[], k: number): boolean {
   // Map to store remainder -> first occurrence index
   const remainderMap = new Map<number, number>();
 
@@ -32,7 +32,7 @@ function checkSubarraySum(nums: number[], k: number): boolean {
   return false;
 }
 
-function checkSubarraySumBruteForce(nums: number[], k: number): boolean {
+export function checkSubarraySumBruteForce(nums: number[], k: number): boolean {
   const prefix = new Array(nums.length);
   prefix[0] = nums[0];
   for (let i = 1; i < prefix.length; i++) {

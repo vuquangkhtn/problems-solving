@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -34,11 +35,11 @@ function readLine(): string {
  *  2. INTEGER_ARRAY s
  */
 
-function nonDivisibleSubset(k: number, s: number[]): number {
+export function nonDivisibleSubset(k: number, s: number[]): number {
   // Write your code here
-  const remainderCount = new Array(k).fill(0);
+  const remainderCount: number[] = new Array(k).fill(0);
 
-  for (let item of s) {
+  for (const item of s) {
     remainderCount[item % k] += 1;
   }
 
@@ -59,11 +60,12 @@ function nonDivisibleSubset(k: number, s: number[]): number {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const firstMultipleInput: string[] = readLine().replace(/\s+$/g, '').split(' ');
-
-  const n: number = parseInt(firstMultipleInput[0], 10);
 
   const k: number = parseInt(firstMultipleInput[1], 10);
 

@@ -1,4 +1,4 @@
-import { solveNQueens } from './code';
+import { solveNQueens } from './code.ts';
 
 function main() {
   const n = [4, 5, 6, 7, 8];
@@ -13,3 +13,5 @@ function main() {
 }
 
 main();
+
+export {};

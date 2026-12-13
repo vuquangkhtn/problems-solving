@@ -1,6 +1,6 @@
 // https://leetcode.com/problems/container-with-most-water/
 
-function maxArea(height: number[]): number {
+export function maxArea(height: number[]): number {
   // Two Pointer
   let result = 0;
 

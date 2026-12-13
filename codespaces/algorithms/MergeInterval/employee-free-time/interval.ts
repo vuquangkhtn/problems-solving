@@ -6,7 +6,7 @@ interface IInterval {
 class Interval implements IInterval {
   start: number;
   end: number;
-  closed: any;
+  closed: boolean | undefined;
 
   setClosed: (closed: boolean) => void;
   formatInterval: () => string;
@@ -27,7 +27,7 @@ class Interval implements IInterval {
   }
 }
 
-function display(vec: Array<any>) {
+function display(vec: Array<Interval>) {
   let string = '[';
   if (vec.length > 0) {
     for (let i = 0; i < vec.length; i++) {

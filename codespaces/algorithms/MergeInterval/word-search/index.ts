@@ -1,7 +1,7 @@
-import { wordSearch } from './code';
+import { wordSearch } from './code.ts';
 // Driver code
 function main() {
-  const input = [
+  const input: Array<[string[][], string]> = [
     [
       [
         ['E', 'D', 'X', 'I', 'W'],
@@ -60,10 +60,10 @@ function main() {
   ];
   let num = 1;
 
-  input.forEach((i: any) => {
+  input.forEach((i: [string[][], string]) => {
     console.log(num + '.\tGrid = ');
     for (let j = 0; j < i[0].length; j++) console.log('\t\t', i[0][j]);
-    if (i[1] == '') console.log(`\n\tWord = ""`);
+    if (i[1] === '') console.log(`\n\tWord = ""`);
     else console.log('\n\tWord = ', i[1]);
     const search_result = wordSearch(i[0], i[1]);
     if (search_result) console.log('\n\tSearch result = Word found');

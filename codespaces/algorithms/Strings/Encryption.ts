@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -32,7 +33,7 @@ function readLine(): string {
  * The function accepts STRING s as parameter.
  */
 
-function encryption(s: string): string {
+export function encryption(s: string): string {
   // Write your code here
   let minifyStrChars = s.split('');
 
@@ -52,7 +53,7 @@ function encryption(s: string): string {
   //Start:encode
   // fill str to grid.
   // Awared that fill([]) just create 1 array referenced to all rows
-  const grid = new Array(ROW_LENGTH);
+  const grid: string[][] = new Array(ROW_LENGTH);
   for (let i = 0; i < grid.length; i++) {
     grid[i] = new Array(COL_LENGTH);
   }
@@ -90,7 +91,10 @@ function encryption(s: string): string {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const s: string = readLine();
 

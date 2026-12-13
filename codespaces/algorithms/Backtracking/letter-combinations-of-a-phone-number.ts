@@ -1,6 +1,6 @@
 // https://leetcode.com/problems/letter-combinations-of-a-phone-number
 
-const DIGITAL_MAPPING = {
+const DIGITAL_MAPPING: Record<string, string> = {
   '2': 'abc',
   '3': 'def',
   '4': 'ghi',
@@ -11,7 +11,7 @@ const DIGITAL_MAPPING = {
   '9': 'wxyz',
 };
 
-function letterCombinations(digits: string): string[] {
+export function letterCombinations(digits: string): string[] {
   const result: string[] = [];
   const backtracking = (index = 0, arr: string[] = []) => {
     if (arr.length === digits.length && arr.length > 0) {

@@ -1,6 +1,6 @@
 // https://leetcode.com/problems/largest-rectangle-in-histogram/description/
 
-function largestRectangleArea(heights: number[]): number {
+export function largestRectangleArea(heights: number[]): number {
   // stack larger height position
   const indexStack: number[] = [];
   let max = 0;
@@ -16,7 +16,6 @@ function largestRectangleArea(heights: number[]): number {
       const height = heights[index];
       const width = indexStack.length === 0 ? i : i - indexStack[indexStack.length - 1] - 1;
 
-      console.log(i, height, width);
       max = Math.max(max, height * width);
     }
 

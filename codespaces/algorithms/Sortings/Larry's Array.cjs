@@ -70,12 +70,16 @@ function larrysArray(A) {
 }
 
 function main() {
-  const ws = fs.createWriteStream(process.env.OUTPUT_PATH);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.cjs < input` works.
+  const ws = process.env.OUTPUT_PATH
+    ? fs.createWriteStream(process.env.OUTPUT_PATH)
+    : process.stdout;
 
   const t = parseInt(readLine().trim(), 10);
 
   for (let tItr = 0; tItr < t; tItr++) {
-    const n = parseInt(readLine().trim(), 10);
+    // n (array length) is implied by the next line.
+    readLine();
 
     const A = readLine()
       .replace(/\s+$/g, '')

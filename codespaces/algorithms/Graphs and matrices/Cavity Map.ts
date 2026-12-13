@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -32,7 +33,7 @@ function readLine(): string {
  * The function accepts STRING_ARRAY grid as parameter.
  */
 
-function cavityMap(grid: string[]): string[] {
+export function cavityMap(grid: string[]): string[] {
   const DIRECTIONS = [
     [1, 0],
     [-1, 0],
@@ -42,12 +43,12 @@ function cavityMap(grid: string[]): string[] {
   // Write your code here
   const result: string[][] = grid.map((row) => row.split(''));
 
-  const cavities = [];
+  const cavities: number[][] = [];
   for (let iR = 0; iR < result.length; iR++) {
     for (let iC = 0; iC < result[iR].length; iC++) {
       const cur = Number(result[iR][iC]);
       let isBreak = false;
-      for (let direction of DIRECTIONS) {
+      for (const direction of DIRECTIONS) {
         const [x, y] = direction;
 
         // edge of matrix
@@ -78,11 +79,14 @@ function cavityMap(grid: string[]): string[] {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const n: number = parseInt(readLine().trim(), 10);
 
-  let grid: string[] = [];
+  const grid: string[] = [];
 
   for (let i: number = 0; i < n; i++) {
     const gridItem: string = readLine();

@@ -35,7 +35,9 @@ export class MinHeap {
     let index = 0;
     const length = this.heap.length;
 
-    while (true) {
+    // index always stays < length inside the loop (children indexes), so this
+    // is equivalent to the original `while (true)` that exits via `break`
+    while (index < length) {
       const leftChildIndex = 2 * index + 1;
       const rightChildIndex = 2 * index + 2;
       let smallestIndex = index;

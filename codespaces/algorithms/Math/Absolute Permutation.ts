@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -34,9 +35,9 @@ function readLine(): string {
  *  2. INTEGER k
  */
 
-function absolutePermutation(n: number, k: number): number[] {
+export function absolutePermutation(n: number, k: number): number[] {
   // Write your code here
-  let result = [];
+  const result: number[] = [];
 
   if (k === 0) {
     for (let i = 1; i <= n; i++) {
@@ -60,7 +61,10 @@ function absolutePermutation(n: number, k: number): number[] {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const t: number = parseInt(readLine().trim(), 10);
 

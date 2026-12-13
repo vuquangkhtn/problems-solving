@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -32,16 +33,16 @@ function readLine(): string {
  * The function accepts INTEGER_ARRAY arr as parameter.
  */
 
-function lilysHomework(arr: number[]): number {
+export function lilysHomework(arr: number[]): number {
   // Write your code here
   const desc = [...arr].sort((a, b) => b - a);
   const asc = [...arr].sort((a, b) => a - b);
 
   const countSwap = (currentArr: number[], finalArr: number[]): number => {
-    const valuePositions = currentArr.reduce((acc, val, index) => {
+    const valuePositions = currentArr.reduce<Record<number, number>>((acc, val, index) => {
       acc[val] = index;
       return acc;
-    }, {} as any);
+    }, {});
 
     let count = 0;
     for (let i = 0; i < currentArr.length; i++) {
@@ -65,9 +66,12 @@ function lilysHomework(arr: number[]): number {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
-
-  const n: number = parseInt(readLine().trim(), 10);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
+  // The first line only states n, which the next line already implies; it still has to be consumed.
+  readLine();
 
   const arr: number[] = readLine()
     .replace(/\s+$/g, '')

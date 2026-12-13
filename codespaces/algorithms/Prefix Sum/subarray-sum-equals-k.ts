@@ -1,7 +1,7 @@
 // https://leetcode.com/problems/subarray-sum-equals-k/description/
 
 // Brute force
-function subarraySumBruteForce(nums: number[], k: number): number {
+export function subarraySumBruteForce(nums: number[], k: number): number {
   const prefix = new Array(nums.length);
   prefix[0] = nums[0];
   for (let i = 1; i < prefix.length; i++) {
@@ -23,7 +23,7 @@ function subarraySumBruteForce(nums: number[], k: number): number {
 }
 
 // Prefix sum with hash map
-function subarraySum(nums: number[], k: number): number {
+export function subarraySum(nums: number[], k: number): number {
   const prefixSumMap = new Map<number, number>();
   prefixSumMap.set(0, 1); // Initialize with sum = 0 having one occurrence
 

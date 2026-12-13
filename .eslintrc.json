@@ -21,5 +21,13 @@
     "node": true,
     "es6": true
   },
+  "overrides": [
+    {
+      "files": ["**/*.cjs"],
+      "rules": {
+        "@typescript-eslint/no-var-requires": "off"
+      }
+    }
+  ],
   "ignorePatterns": ["node_modules/", "dist/", "build/", "coverage/", ".git/"]
 }

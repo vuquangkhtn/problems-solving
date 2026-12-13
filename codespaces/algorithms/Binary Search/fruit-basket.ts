@@ -64,3 +64,5 @@ Use a segment tree to maintain the smallest original indices where basket[i] >= 
 Hint 4
 When a valid index is found, set the corresponding point to infinity to mark it as used.
  */
+
+export {};

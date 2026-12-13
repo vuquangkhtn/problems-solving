@@ -1,7 +1,7 @@
 // https://leetcode.com/problems/unique-paths-ii/description/
 
 // Dynamic Programming
-function uniquePathsWithObstacles(obstacleGrid: number[][]): number {
+export function uniquePathsWithObstacles(obstacleGrid: number[][]): number {
   const m = obstacleGrid.length;
   const n = obstacleGrid[0].length;
   const dp: number[][] = Array.from({ length: m }, () => Array(n).fill(0));
@@ -28,20 +28,20 @@ function uniquePathsWithObstacles(obstacleGrid: number[][]): number {
 }
 
 // Brute Force
-function uniquePathsWithObstacles(obstacleGrid: number[][]): number {
+export function uniquePathsWithObstaclesBruteForce(obstacleGrid: number[][]): number {
   const robotPosition = [0, 0];
 
-  const hasReachObstacle = (position) => {
+  const hasReachObstacle = (position: number[]) => {
     const [x, y] = position;
     return obstacleGrid[x][y] === 1;
   };
-  const isOutOfRange = (position) => {
+  const isOutOfRange = (position: number[]) => {
     const [x, y] = position;
     if (obstacleGrid[x] === undefined || obstacleGrid[x][y] === undefined) return true;
     return false;
   };
 
-  const isInvalidPosition = (position) => {
+  const isInvalidPosition = (position: number[]) => {
     if (isOutOfRange(position)) {
       return true;
     }
@@ -52,21 +52,18 @@ function uniquePathsWithObstacles(obstacleGrid: number[][]): number {
     return false;
   };
 
-  const hasReachDestination = (position) => {
+  const hasReachDestination = (position: number[]) => {
     const [x, y] = position;
 
     return x === obstacleGrid.length - 1 && y === obstacleGrid[0].length - 1;
   };
 
   let possibles = 0;
-  const findPath = (position) => {
-    console.log('position', position);
+  const findPath = (position: number[]) => {
     if (isInvalidPosition(position)) {
-      console.log('isInvalidPosition', position);
       return false;
     }
     if (hasReachDestination(position)) {
-      console.log('hasReachDestination', position);
       possibles++;
       return true;
     }

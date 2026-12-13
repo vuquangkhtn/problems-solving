@@ -2,7 +2,8 @@
 
 'use strict';
 
-import { WriteStream, createWriteStream } from 'fs';
+import { createWriteStream } from 'fs';
+import type { Writable } from 'stream';
 process.stdin.resume();
 process.stdin.setEncoding('utf-8');
 
@@ -34,7 +35,7 @@ function readLine(): string {
  *  2. STRING_ARRAY P
  */
 
-function gridSearch(G: string[], P: string[]): string {
+export function gridSearch(G: string[], P: string[]): string {
   const doSearch = (row: number, col: number) => {
     for (let x = 0; x < P.length; x++) {
       for (let y = 0; y < P[0].length; y++) {
@@ -60,7 +61,10 @@ function gridSearch(G: string[], P: string[]): string {
 }
 
 function main() {
-  const ws: WriteStream = createWriteStream(process.env['OUTPUT_PATH']);
+  // HackerRank sets OUTPUT_PATH; locally fall back to stdout so `node file.ts < input` works.
+  const ws: Writable = process.env['OUTPUT_PATH']
+    ? createWriteStream(process.env['OUTPUT_PATH'])
+    : process.stdout;
 
   const t: number = parseInt(readLine().trim(), 10);
 
@@ -69,9 +73,7 @@ function main() {
 
     const R: number = parseInt(firstMultipleInput[0], 10);
 
-    const C: number = parseInt(firstMultipleInput[1], 10);
-
-    let G: string[] = [];
+    const G: string[] = [];
 
     for (let i: number = 0; i < R; i++) {
       const GItem: string = readLine();
@@ -82,9 +84,7 @@ function main() {
 
     const r: number = parseInt(secondMultipleInput[0], 10);
 
-    const c: number = parseInt(secondMultipleInput[1], 10);
-
-    let P: string[] = [];
+    const P: string[] = [];
 
     for (let i: number = 0; i < r; i++) {
       const PItem: string = readLine();

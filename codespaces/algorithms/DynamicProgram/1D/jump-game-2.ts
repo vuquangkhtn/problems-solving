@@ -1,7 +1,7 @@
 // https://leetcode.com/problems/jump-game-ii/
 
-function jump(nums: number[]): number {
-  const dp = new Array(nums.length).fill(Infinity);
+export function jump(nums: number[]): number {
+  const dp: number[] = new Array(nums.length).fill(Infinity);
   dp[0] = 0;
   for (let i = 1; i < nums.length; i++) {
     for (let j = 0; j < i; j++) {

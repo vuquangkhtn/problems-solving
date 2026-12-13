@@ -1,6 +1,6 @@
 // https://leetcode.com/problems/longest-palindromic-substring/
 
-function longestPalindrome(s: string): string {
+export function longestPalindrome(s: string): string {
   /**
    * Brute force approach
    * complexibility: O(n^3)
@@ -34,7 +34,7 @@ function longestPalindrome(s: string): string {
    * O(n^2)
    */
 
-  const dp = Array.from(new Array(s.length), () => new Array(s.length).fill(false));
+  const dp: boolean[][] = Array.from(new Array(s.length), () => new Array(s.length).fill(false));
 
   let start = 0;
   let maxLength = 1;

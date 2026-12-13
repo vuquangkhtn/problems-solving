@@ -4,11 +4,16 @@ interface KeyPair {
   [key: string]: number;
 }
 
-function exist(board: string[][], word: string): boolean {
+export function exist(board: string[][], word: string): boolean {
   const m = board.length,
     n = board[0].length;
 
-  const checkWord = (row, col, length = 0, indexed = new Set()) => {
+  const checkWord = (
+    row: number,
+    col: number,
+    length: number = 0,
+    indexed: Set<string> = new Set()
+  ): boolean => {
     if (length === word.length) {
       return true;
     }

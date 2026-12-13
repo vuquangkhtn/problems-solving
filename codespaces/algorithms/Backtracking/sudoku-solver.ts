@@ -2,8 +2,8 @@
 /**
  Do not return anything, modify board in-place instead.
  */
-function solveSudoku(board: string[][]): void {
-  const checkCol = ([r, c], digit) => {
+export function solveSudoku(board: string[][]): void {
+  const checkCol = ([r, c]: [number, number], digit: string) => {
     for (let i = 0; i < 9; i++) {
       if (i === r) continue;
       if (board[i][c] === digit) return false;
@@ -11,7 +11,7 @@ function solveSudoku(board: string[][]): void {
     return true;
   };
 
-  const checkRow = ([r, c], digit) => {
+  const checkRow = ([r, c]: [number, number], digit: string) => {
     for (let i = 0; i < 9; i++) {
       if (i === c) continue;
       if (board[r][i] === digit) return false;
@@ -19,7 +19,7 @@ function solveSudoku(board: string[][]): void {
     return true;
   };
 
-  const checkSquare = ([r, c], digit) => {
+  const checkSquare = ([r, c]: [number, number], digit: string) => {
     const startCol = Math.floor(c / 3) * 3;
     const startRow = Math.floor(r / 3) * 3;
 
@@ -32,11 +32,11 @@ function solveSudoku(board: string[][]): void {
     return true;
   };
 
-  const canMatch = (point, digit) => {
+  const canMatch = (point: [number, number], digit: string) => {
     return checkCol(point, digit) && checkRow(point, digit) && checkSquare(point, digit);
   };
 
-  const backtracking = (board) => {
+  const backtracking = (board: string[][]) => {
     for (let i = 0; i < 9; i++) {
       for (let j = 0; j < 9; j++) {
         if (board[i][j] === '.') {
