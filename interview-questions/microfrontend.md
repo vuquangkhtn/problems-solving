@@ -1,7 +1,5 @@
 # Micro-Frontends
 
-[[toc]]
-
 ### What is Application Shell in Micro Frontend?
 
 - **Definition:** The Application Shell is the container and orchestrator for independently delivered micro-frontends.

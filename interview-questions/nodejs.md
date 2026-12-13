@@ -1,7 +1,5 @@
 # NodeJS
 
-[[toc]]
-
 ### What is Node.js? / How does Node.js work?
 
 <!-- id: Os!i<T1O?9, noteType: Basic-66869 -->

@@ -1,7 +1,5 @@
 # HTML/CSS
 
-[[toc]]
-
 ### What is HTML5? Differences between HTML4 and HTML5?
 
 <!-- id: fzUOe;T$e$, noteType: Basic-66869 -->

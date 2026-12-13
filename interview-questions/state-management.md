@@ -1,7 +1,5 @@
 # State Management
 
-[[toc]]
-
 ### What is Flux?
 
 <!-- id: JTC4IS2r3U, noteType: Basic-66869 -->

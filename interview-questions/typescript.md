@@ -1,7 +1,5 @@
 # TypeScript
 
-[[toc]]
-
 ### What are generics?
 
 <!-- id: wU[uW_$?r~, noteType: Basic-66869 -->

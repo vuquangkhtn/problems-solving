@@ -64,6 +64,7 @@ const CURATED = {
         ['network-and-security.md', 'Network & Security'],
         ['operation-system.md', 'Operating Systems'],
         ['design-patterns.md', 'Design Patterns'],
+        ['ai.md', 'AI'],
         ['general.md', 'General'],
       ],
     },
@@ -282,10 +283,11 @@ export function createNavigation(root) {
     SECTIONS.map((section) => ({
       text: section.text,
       link: `/${section.dir}/`,
-      // Stays highlighted while reading the section's solution pages under /source/.
-      ...(SOURCE_ROOTS.includes(section.dir) && {
-        activeMatch: `^(${SOURCE_ROUTE})?/${section.dir}/`,
-      }),
+      // VitePress highlights a nav link only on its exact page by default: keep it lit on every page
+      // of the section (for the code's section, that includes its solution pages under /source/).
+      activeMatch: SOURCE_ROOTS.includes(section.dir)
+        ? `^(${SOURCE_ROUTE})?/${section.dir}/`
+        : `^/${section.dir}/`,
     }))
   );
   return { nav, sidebar };

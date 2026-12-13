@@ -1,7 +1,5 @@
 # Operating Systems
 
-[[toc]]
-
 ### What do you mean by an operating system?
 
 <!-- id: JKE3#s;N,~, noteType: Basic-66869 -->

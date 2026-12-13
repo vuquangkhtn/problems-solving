@@ -1,7 +1,5 @@
 # General
 
-[[toc]]
-
 ### How does the browser render a website?
 
 <!-- id: 5Bv7_9IB[3, noteType: Basic-66869 -->

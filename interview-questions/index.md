@@ -12,6 +12,7 @@ Answers grouped by topic. Each page is a list of questions with short, spoken-st
 - [Network & Security](./network-and-security.md)
 - [Operating Systems](./operation-system.md)
 - [Design Patterns](./design-patterns.md)
+- [AI](./ai.md)
 - [General](./general.md)
 
 ## Frontend practice

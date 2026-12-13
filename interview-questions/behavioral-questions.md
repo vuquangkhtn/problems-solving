@@ -1,7 +1,5 @@
 # Behavioral Questions
 
-[[toc]]
-
 ## Question 1: Describe your current project and how it aligns with the company's goals.
 
 - **Situation:** I work on Core Platform, the shared SDK and runtime behind NAB Platform. It supports miniapps such as payments, accounts, and products, as well as the shells that host them.

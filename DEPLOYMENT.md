@@ -25,8 +25,9 @@ The site will automatically deploy when:
 ### Deployment Process
 
 1. **Build Phase**:
-   - Installs Node.js and npm dependencies
-   - Runs `npm run docs:build` to generate static files
+   - Installs Node.js 22 and npm dependencies
+   - Runs `npm run lint`, `npm run type-check` and `npm test` (a failure stops the deploy)
+   - Runs `npm run docs:build`, which also fails on any dead internal link
    - Uploads the built site as an artifact
 
 2. **Deploy Phase**:
@@ -39,11 +40,8 @@ The site will automatically deploy when:
 To deploy manually:
 
 ```bash
-# Using Yarn (recommended for local development)
-yarn docs:build
-yarn docs:preview
-
-# Using npm (used in GitHub Actions)
+# Requires Node.js 22 or newer
+npm ci
 npm run docs:build
 npm run docs:preview
 ```
@@ -54,9 +52,8 @@ npm run docs:preview
 
 1. **404 Errors**: Ensure the `base` URL in `.vitepress/config.js` matches your repository name
 2. **Build Failures**: Check the Actions tab for detailed error logs
-3. **Dead Link Errors**: VitePress may fail on broken internal links - use `ignoreDeadLinks: true` in config
+3. **Dead Link Errors**: The build fails and lists every broken internal link. Fix the link instead of switching the check off: a dead link is a 404 for visitors
 4. **Assets Not Loading**: Verify all links use relative paths or the correct base URL
-5. **Yarn Workspace Issues**: Use npm in GitHub Actions for public repositories
 
 **Checking Deployment Status:**
 
@@ -67,11 +64,6 @@ npm run docs:preview
 ### Local Development
 
 ```bash
-# Using Yarn (recommended)
-yarn docs:dev
-yarn docs:build
-yarn docs:preview
-
 # Using npm
 npm run docs:dev
 npm run docs:build
@@ -83,7 +75,12 @@ npm run docs:preview
 - **`.github/workflows/deploy.yml`** - GitHub Actions workflow
 - **`.vitepress/config.js`** - VitePress configuration
 - **`.nojekyll`** - Prevents Jekyll processing
+- **`public/`** - Files served as-is: `robots.txt` and `favicon.svg`
+- **`.vitepress/navigation.js`** - Generates the sidebar and top navigation from the content folders
 - **`package.json`** - Contains deployment scripts
+
+`sitemap.xml` is generated at build time from the real page list (`sitemap.hostname` in the config); there
+is no sitemap file to maintain by hand.
 
 ---
 

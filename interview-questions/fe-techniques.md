@@ -1,7 +1,5 @@
 # FE Techniques
 
-[[toc]]
-
 ### Pagination
 
 - Pagination divides large datasets into smaller chunks or pages to improve performance, UX, and resource usage.

@@ -1,7 +1,5 @@
 # React
 
-[[toc]]
-
 ### What are the features of React?
 
 <!-- id: CXyf=jKNW+, noteType: Basic-66869 -->

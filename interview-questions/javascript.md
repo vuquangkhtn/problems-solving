@@ -1,7 +1,5 @@
 # JavaScript
 
-[[toc]]
-
 ### What is the Document Object Model (DOM)?
 
 <!-- id: Tm9i!mbr$?, noteType: Basic-66869 -->

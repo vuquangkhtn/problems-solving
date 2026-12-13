@@ -1,7 +1,5 @@
 # Network & Security
 
-[[toc]]
-
 ### CORS vs CSRF?
 
 - **CORS:** A browser policy controlling whether frontend JavaScript may read responses from another origin; configured with response headers.

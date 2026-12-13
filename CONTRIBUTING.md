@@ -1,6 +1,6 @@
 # 🤝 Contributing to Problem Solving Algorithms Repository
 
-We welcome contributions to this comprehensive collection of algorithms, data structures, and problem-solving solutions! This guide will help you get started with contributing to our TypeScript/JavaScript monorepo.
+We welcome contributions to this comprehensive collection of algorithms, data structures, and problem-solving solutions! This guide will help you get started with contributing to our TypeScript/JavaScript repository.
 
 ## 🎆 Ways to Contribute
 
@@ -12,13 +12,11 @@ We welcome contributions to this comprehensive collection of algorithms, data st
 ### 2. ✨ Feature Requests
 - Suggest new algorithms to implement
 - Request additional problem categories (LeetCode, CodeForces, etc.)
-- Propose new system design patterns
 - Request visualization tools or interactive features
 
 ### 3. 📄 Code Contributions
 - Implement new algorithms and data structures
 - Add HackerRank problem solutions
-- Create system design implementations
 - Optimize existing solutions for better performance
 - Add comprehensive test cases
 
@@ -31,8 +29,8 @@ We welcome contributions to this comprehensive collection of algorithms, data st
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (version 18+)
-- Yarn package manager
+- Node.js (version 22 or newer: solutions and tests run through Node's built-in TypeScript support)
+- npm (ships with Node.js)
 - Git
 - TypeScript knowledge
 - Understanding of algorithms and data structures
@@ -41,27 +39,27 @@ We welcome contributions to this comprehensive collection of algorithms, data st
 
 ```bash
 # Fork and clone the repository
-git clone https://github.com/YOUR_USERNAME/problems-solving.git
+git clone https://github.com/<your-username>/problems-solving.git
 cd problems-solving
 
 # Install dependencies
-yarn install
+npm install
 
 # Run tests to ensure everything works
-yarn test
+npm test
 
-# Start development
-yarn dev
+# Start the documentation site at http://localhost:5173/problems-solving/
+npm run docs:dev
 ```
 
 ## 📋 Project Structure Guidelines
 
 ### Adding New Algorithms
 
-1. **Choose the appropriate workspace:**
-   - `codespaces/hackerrank/` - For HackerRank-specific problems
-   - `codespaces/MergeInterval/` - For interval-related algorithms
-   - `codespaces/system-design/` - For system design implementations
+1. **Choose the appropriate folder:**
+   - `codespaces/algorithms/<Technique>/` - Solutions and guides for one technique (`Backtracking`, `Sortings`, `Strings`, ...)
+   - `codespaces/data-structure/` - Data structure implementations
+   - `knowledges/` and `interview-questions/` - Interview notes
 
 2. **File naming convention:**
    - Use descriptive names: `two-sum.ts`, `merge-intervals.ts`
@@ -84,14 +82,19 @@ yarn dev
      // Implementation with clear comments
    }
 
-   // Test cases
-   if (import.meta.vitest) {
-     const { test, expect } = import.meta.vitest;
-     
-     test('algorithmName - basic cases', () => {
-       expect(algorithmName(input)).toBe(expectedOutput);
-     });
-   }
+   ```
+
+   Tests live next to the solution in `<name>.test.ts` and use Node's built-in runner:
+
+   ```typescript
+   import assert from 'node:assert/strict';
+   import test from 'node:test';
+   // Keep the `.ts` extension on relative imports: Node runs these files directly.
+   import { algorithmName } from './algorithmName.ts';
+
+   test('algorithmName - basic cases', () => {
+     assert.equal(algorithmName(input), expectedOutput);
+   });
    ```
 
 ### Documentation Standards
@@ -100,6 +103,25 @@ yarn dev
 - **Complexity Analysis**: Always specify time and space complexity
 - **Edge Cases**: Document and test edge cases
 - **Examples**: Provide clear input/output examples
+
+### Adding to the documentation site
+
+Every Markdown file under `knowledges/`, `interview-questions/` and `codespaces/` is published, and every
+solution file gets a readable page of its own, so a new file shows up in the sidebar as soon as it is saved.
+
+- The sidebar takes its label from the page's first heading, so start each page with a short `# Title`.
+- The right-hand outline lists headings automatically; do not add an inline `[[toc]]`.
+- Write CommonJS solutions (HackerRank's `require('fs')` template) with a `.cjs` extension: the root
+  package is an ES module, so `.js` would refuse `require`.
+- A HackerRank solution writes to `process.env.OUTPUT_PATH`. Fall back to `process.stdout` when it is
+  unset so the file also runs locally (`node solution.ts < input.txt`).
+- Leave no debug logging behind.
+
+### Updating the site navigation
+
+The sidebar and top navigation are generated in `.vitepress/navigation.js`. Folders become sidebar groups on
+their own; use the `CURATED` table there to order or group the pages of a folder whose flat list is hard to
+scan.
 
 ## 🔄 Development Workflow
 
@@ -121,19 +143,22 @@ git checkout -b docs/improvement-description
 ### 3. Quality Checks
 ```bash
 # Run linting
-yarn lint
+npm run lint
 
 # Fix linting issues
-yarn lint:fix
+npm run lint:fix
 
-# Format code
-yarn format
+# Format code and Markdown
+npm run format
 
 # Type checking
-yarn type-check
+npm run type-check
 
 # Run tests
-yarn test
+npm test
+
+# Build the site (also fails on dead links)
+npm run docs:build
 ```
 
 ### 4. Commit Your Changes
@@ -214,6 +239,7 @@ Brief description of changes
 - [ ] Self-review completed
 - [ ] Documentation updated
 - [ ] No console.log statements left in code
+- [ ] New HackerRank solutions run locally with `node <file>`
 ```
 
 ## 🎯 Algorithm Categories We're Looking For

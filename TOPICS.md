@@ -25,7 +25,7 @@ This repository covers the following technical topics and areas:
 - **Competitive Programming** - Algorithm contests and challenges
 - **Technical Interviews** - Software engineering interview prep
 
-## 🏗️ System Design
+## 🏗️ System Design (planned)
 - **Scalability Patterns** - Load balancing, horizontal scaling
 - **Distributed Systems** - Consensus, fault tolerance, CAP theorem
 - **Database Design** - Sharding, replication, ACID properties
@@ -34,7 +34,7 @@ This repository covers the following technical topics and areas:
 - **Message Queues** - Async processing, event-driven architecture
 
 ## 🛠️ Development Tools & Practices
-- **Monorepo Management** - Yarn workspaces, code sharing
+- **Documentation Sites** - VitePress, deployed to GitHub Pages
 - **Code Quality** - ESLint, Prettier, TypeScript strict mode
 - **Testing** - Unit tests, integration tests, TDD
 - **Version Control** - Git workflows, branching strategies

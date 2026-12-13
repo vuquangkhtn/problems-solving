@@ -1,7 +1,5 @@
 # Scenario-Based Frontend Engineering
 
-[[toc]]
-
 ## Frontend Scenarios
 
 Practice each answer as a diagnosis, a plan, and a way to check the result. These are hypothetical prompts: adapt the talk tracks to your own experience rather than claiming work you have not done.

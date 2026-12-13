@@ -1,7 +1,5 @@
 # Design Patterns
 
-[[toc]]
-
 ### Singleton Pattern
 
 <!-- id: O)gkj,qXu:, noteType: Basic-66869 -->
