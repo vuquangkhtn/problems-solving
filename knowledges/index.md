@@ -28,6 +28,10 @@ Modern frontend development stack:
 - **[Micro-Frontends](microfrontend.md)** - Splitting a frontend into independently shipped parts
 - **[Micro-Frontends with Web Components](8.%20microfrontend-with-webcomponents.md)** - One way to build them
 
+## 🎨 Design Systems
+
+- **[Design System Roadmap](design-system.md)** - Building a design system stage by stage: think, build, run
+
 ## 🔬 Research & Comparisons
 
 In-depth analysis of technologies and migration strategies:

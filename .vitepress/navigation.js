@@ -40,6 +40,10 @@ const CURATED = {
       ],
     },
     {
+      text: 'Design systems',
+      items: [['design-system.md', 'Design System Roadmap']],
+    },
+    {
       text: 'Architecture',
       items: [
         ['8. microfrontend-with-webcomponents.md', 'Micro-Frontends with Web Components'],

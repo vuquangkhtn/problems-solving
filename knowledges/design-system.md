@@ -46,28 +46,35 @@ A component library is the _vocabulary_. A design system is the whole _language_
 The roadmap is a pipeline of three acts and eleven stages:
 
 ```text
-THINK (stages 1-4)           BUILD (stages 5-7)          RUN (stages 8-11)
-+-------------------------+  +------------------------+  +-------------------------+
-| 1 Basics                |  | 5 Design language      |  | 8 Tooling               |
-| 2 Terminology           |->| 6 Design tokens        |->| 9 Project management    |
-| 3 Making a system       |  | 7 Core components      |  | 10 Analytics            |
-| 4 Existing design       |  |   say -> name -> build |  | 11 Communications       |
-+-------------------------+  +------------------------+  +-------------------------+
++-----------------------+   +------------------------------+
+| THINK    (stages 1-4) |   | BUILD    (stages 5-7)        |
+|  1 Basics             |   |  5 Design language           |
+|  2 Terminology        |-->|  6 Design tokens             |
+|  3 Making a system    |   |  7 Core components           |
+|  4 Existing design    |   |  say it > name it > build it |
++-----------------------+   +------------------------------+
+                                            |
+                                            v
+  +------------------------------------------------------+
+  | RUN    (stages 8-11)                                 |
+  |  8 Tooling  >  9 Project management  >  10 Analytics |
+  |    >  11 Communications                              |
+  +------------------------------------------------------+
 ```
 
-| #   | Stage                    | It answers                             | Delivers                     | Topics |
-| --- | ------------------------ | -------------------------------------- | ---------------------------- | ------ |
-| 1   | Understand the Basics    | What is it, and why?                   | A shared definition          | 6      |
-| 2   | Terminology              | What do we call things?                | A shared vocabulary          | 9      |
-| 3   | Making a Design System   | From scratch, or from the old product? | A chosen path                | 2      |
-| 4   | Existing Design Analysis | What do we already have?               | An audit, written up         | 19     |
-| 5   | Creating Design Language | What should it feel like?              | Brand, logo, and voice rules | 13     |
-| 6   | Defining Design Tokens   | What are the exact values?             | Named tokens                 | 21     |
-| 7   | Creating Core Components | What do we build with?                 | 20 core components           | 20     |
-| 8   | Tooling                  | How do we make and ship it?            | Editor, catalog, docs, tests | 9      |
-| 9   | Project Management       | Who does what, and when?               | Roadmap, tickets, releases   | 8      |
-| 10  | Analytics                | Is it used, and is it healthy?         | Usage and health metrics     | 4      |
-| 11  | Communications           | How do people learn and get help?      | Meetings, channel, FAQs      | 4      |
+| #   | Stage                    | It answers                                  | Delivers                     | Topics |
+| --- | ------------------------ | ------------------------------------------- | ---------------------------- | ------ |
+| 1   | Understand the Basics    | What is it, and why?                        | A shared definition          | 6      |
+| 2   | Terminology              | What do we call things?                     | A shared vocabulary          | 9      |
+| 3   | Making a Design System   | From scratch, or from the existing product? | A chosen path                | 2      |
+| 4   | Existing Design Analysis | What do we already have?                    | An audit, written up         | 19     |
+| 5   | Creating Design Language | What should it feel like?                   | Brand, logo, and voice rules | 13     |
+| 6   | Defining Design Tokens   | What are the exact values?                  | Named tokens                 | 21     |
+| 7   | Creating Core Components | What do we build with?                      | 20 core components           | 20     |
+| 8   | Tooling                  | How do we make and ship it?                 | Editor, catalog, docs, tests | 9      |
+| 9   | Project Management       | Who does what, and when?                    | Roadmap, tickets, releases   | 8      |
+| 10  | Analytics                | Is it used, and is it healthy?              | Usage and health metrics     | 4      |
+| 11  | Communications           | How do people learn and get help?           | Meetings, channel, FAQs      | 4      |
 
 ::: tip The story to remember
 Each bold word is one stage, in order.
@@ -75,7 +82,8 @@ Each bold word is one stage, in order.
 - **Think**: _Know_ the **words**, pick your **path**, **audit** what exists.
 - **Build**: find your **voice**, mint your **tokens**, build your **parts**.
 - **Run**: choose the **tools**, plan the **roadmap**, read the **metrics**, start the **conversation**.
-  :::
+
+:::
 
 The topic counts make a second check: 6, 9, 2, 19, 13, 21, 20, 9, 8, 4, 4. They add up to 115.
 
@@ -140,7 +148,7 @@ A Sketch or Figma library is a UI kit, not a design system.
 
 There are two ways in. Both end at the same place: tokens, documented components, and guidelines.
 
-|              | From scratch                | From the existing design                                   |
+| Aspect       | From scratch                | From the existing design                                   |
 | ------------ | --------------------------- | ---------------------------------------------------------- |
 | Start from   | A blank slate               | The screens the product already has                        |
 | Fits when    | No product exists yet       | A product exists, with accumulated UI                      |
@@ -154,15 +162,15 @@ There are two ways in. Both end at the same place: tokens, documented components
 
 Audit before you standardize. Four verbs:
 
-| Verb  | Do                                                                                                 | Find                                                      |
-| ----- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Look  | Perform a **visual audit**: screenshot every screen and group the look-alikes                      | Inconsistencies in color, type, spacing, and icons        |
-| Look  | Identify **design elements**: Color, Spaces, Typography, Icons, Sizing, Visual Forms (form fields) | How many grays, heading sizes, and icon styles are in use |
-| Look  | Identify **components**: Buttons, Forms, Cards, Badges, Banners, Avatars, Dropdowns, and other     | Duplicates: five button styles doing one job              |
-| Ask   | Identify the **existing design process**: how decisions are made, communicated, and handed off     | Manual steps and handoff gaps                             |
-| Check | Review **A/B tests and experiments**                                                               | Which variants were proven to work                        |
-| Check | Note **regional requirements**: RTL text, date and currency formats, legal disclaimers             | Constraints to bake into tokens and components            |
-| Write | **Document** all of the above                                                                      | The brief for building the new system                     |
+| Verb  | Do                                                                                                                | Find                                                      |
+| ----- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Look  | Perform a **visual audit**: screenshot every screen and group the look-alikes                                     | Inconsistencies in color, type, spacing, and icons        |
+| Look  | Identify **design elements**: Color, Spaces, Typography, Icons, Sizing, Visual Forms (form fields)                | How many grays, heading sizes, and icon styles are in use |
+| Look  | Identify **components**: Buttons, Forms, Cards, Badges, Banners, Avatars, Dropdowns, and other                    | Duplicates: five button styles doing one job              |
+| Ask   | Identify the **existing design process**: how decisions are made, communicated, and handed off                    | Manual steps and handoff gaps                             |
+| Check | Review **A/B tests and experiments**                                                                              | Which variants were proven to work                        |
+| Check | Note **regional requirements**: RTL text, date and currency formats, legal disclaimers, color meanings by culture | Constraints to bake into tokens and components            |
+| Write | **Document** all of the above                                                                                     | The brief for building the new system                     |
 
 ::: tip Hook
 **Look, ask, check, write.** And never lock in a variant that an experiment already disproved.
@@ -176,7 +184,7 @@ The heart of the roadmap is one chain, from abstract to concrete:
 
 ```text
 Design language   -->   Design tokens   -->   Components
-   say it                name it               build it
+    say it                 name it             build it
 ```
 
 ### Stage 5 - Creating Design Language
@@ -396,13 +404,13 @@ Two tracks, and they rhyme:
 | Track       | Node                    | What it is                                                             | Tools to name                                     |
 | ----------- | ----------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- |
 | Design      | Design Editor           | Where the designs live                                                 | Figma. The roadmap also names Sketch and Adobe XD |
-| Design      | Plugins                 | Add-ons that automate token sync, contrast checks, and code generation |                                                   |
+| Design      | Plugins                 | Add-ons that automate token sync, contrast checks, and code generation | -                                                 |
 | Design      | Version Control         | Tracking design-file changes the way code tracks commits               | The editor's version history                      |
-| Design      | Contribution Guidelines | How changes are proposed, reviewed, and approved                       |                                                   |
+| Design      | Contribution Guidelines | How changes are proposed, reviewed, and approved                       | -                                                 |
 | Development | Component Catalog       | A browsable reference of every component, generated from the code      | Storybook                                         |
 | Development | Documentation           | The central hub: guidelines, usage, interactive examples               | A docs site                                       |
 | Development | Code Style              | Naming, file structure, and formatting, enforced by tools              | ESLint, Prettier                                  |
-| Development | Unit Testing            | Automated tests for each component in isolation                        |                                                   |
+| Development | Unit Testing            | Automated tests for each component in isolation                        | -                                                 |
 | Development | Accessibility Testing   | Automated checks plus manual testing with assistive technology         | axe, Lighthouse                                   |
 
 **Hook**: both tracks version their work and write down how to contribute. Development adds catalog, docs, style, and tests.
@@ -431,7 +439,7 @@ Two halves: **plan it**, then **ship it safely**.
 
 ```text
 MAJOR   .   MINOR   .   PATCH
-break          feature      fix
+break      feature       fix
 
 1.4.2 -> 1.4.3   fix:    a bug fix
 1.4.2 -> 1.5.0   feat:   a new component or prop
@@ -629,7 +637,7 @@ Reading the roadmap points to, plus the standards cited above:
 - **Foundations**: [Design Systems 101 (NN/g)](https://www.nngroup.com/articles/design-systems-101/) · [How to build your design system (Figma)](https://www.figma.com/blog/design-systems-102-how-to-build-your-design-system/) · [Atomic Design, chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)
 - **Component library vs system**: [Design Systems vs Pattern Libraries vs Style Guides (UXPin)](https://www.uxpin.com/studio/blog/design-systems-vs-pattern-libraries-vs-style-guides-whats-difference/) · [Your Sketch library is not a design system (Brad Frost)](https://bradfrost.com/blog/post/your-sketch-library-is-not-a-design-system/)
 - **Building one**: [Step-by-step guide to creating your own (UXPin)](https://www.uxpin.com/create-design-system-guide/) · [Sell the output, not the workflow (Smashing Magazine)](https://www.smashingmagazine.com/2016/05/design-systems-responsive-design-sell-output-not-workflow/)
-- **Governance**: [Team models for scaling a design system (Nathan Curtis)](https://medium.com/eightshapes-llc/team-models-for-scaling-a-design-system-2cf9d03be6a0), the source of the solitary, centralized, and federated models
+- **Governance**: [Team models for scaling a design system (Nathan Curtis)](https://medium.com/eightshapes-llc/team-models-for-scaling-a-design-system-2cf9d03be6a0), which describes the solitary, centralized, and federated models
 - **Accessibility**: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Introduction to web accessibility (W3C)](https://www.w3.org/WAI/fundamentals/accessibility-intro/) · [WebAIM](https://webaim.org/)
 - **Standards**: [Semantic Versioning](https://semver.org/) · [Conventional Commits](https://www.conventionalcommits.org/)
 - **Tooling**: [Storybook](https://storybook.js.org/) · [Style Dictionary](https://styledictionary.com/) · [Design Tokens Community Group](https://www.designtokens.org/)
