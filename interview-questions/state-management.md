@@ -137,3 +137,121 @@
 - Selectors derive computed or asynchronous values from atoms or other selectors.
 - `RecoilRoot` provides the state context; `useRecoilState()` reads and writes an atom; `useRecoilValue()` reads an atom or selector.
 - Treat Recoil as a library-specific option and verify its maintenance status before choosing it for a new application.
+
+### What is React Query and what problem does it solve?
+
+<!-- id: Il[{noo{4a, noteType: Basic-66869 -->
+
+- React Query (now TanStack Query) is a **server-state** library: it fetches, caches, deduplicates, and background-refreshes data for you.
+- Server state is not like client state: the server owns it, it can go stale, and it must be re-synced — so copying it into a store by hand creates work.
+- `useQuery` reads data, `useMutation` writes data, and query keys identify cache entries.
+- **One-line answer:** "Server state is a cache you keep fresh, not a value you copy into your store."
+
+### What is a query key in React Query?
+
+<!-- id: IlL&FhVU]O, noteType: Basic-66869 -->
+
+- A query key is a serializable array that identifies one cache entry, such as `['todos', { page: 2 }]`.
+- It works like a dependency array: include every input the fetch depends on (id, filters, pagination).
+- The same key always means the same cache entry, which enables deduplication, invalidation, and prefetching.
+- Keys are hashed deterministically, so object key order does not matter — but array order does.
+
+### What is the difference between `staleTime` and `gcTime` in React Query?
+
+<!-- id: As&*;iste=, noteType: Basic-66869 -->
+
+- `staleTime` is how long data counts as **fresh**: fresh data will not refetch on mount, focus, or reconnect.
+- `gcTime` (formerly `cacheTime`) is how long **inactive** data stays in the cache before garbage collection.
+- Stale means "allowed to refetch"; garbage means "evicted from memory".
+- Defaults are `staleTime: 0` and `gcTime: 5 minutes`, so out of the box data refetches on every mount.
+
+### When does React Query refetch data?
+
+<!-- id: vq~|br&Wel, noteType: Basic-66869 -->
+
+- Refetch triggers: on mount when data is stale, on window focus, on network reconnect, and on an interval if configured.
+- Each trigger is tunable per query or globally via `staleTime` and the `refetchOn*` options.
+- Several components mounting with the same key dedupe into a single request.
+- The point is a cache that heals itself: users see cached data instantly while fresh data arrives in the background.
+
+### What are mutations in React Query and how do you update the cache?
+
+<!-- id: O|EB?r^>=d, noteType: Basic-66869 -->
+
+- `useMutation` wraps a write such as POST, PUT, or DELETE; calling `mutate()` runs it.
+- After success, invalidate the affected keys: `queryClient.invalidateQueries(['todos'])` marks them stale, and active ones refetch.
+- For surgical updates, write straight to the cache with `queryClient.setQueryData`.
+- Prefer invalidation over hand-written loading/error flags in a store: the cache lifecycle is already managed.
+
+### What is an optimistic update in React Query?
+
+<!-- id: .9y3NBnz]4, noteType: Basic-66869 -->
+
+- Update the cache immediately with the expected result, before the server confirms.
+- In `onMutate`: cancel outgoing refetches for the key, snapshot the current cache, and write the expected value.
+- In `onError`: roll back to the snapshot. In `onSettled`: invalidate so the client resyncs with the server.
+- The UI feels instant, and correctness is preserved because a rollback and resync always follow a failure.
+
+### What is Zustand?
+
+<!-- id: Hf@F1]aQ!E, noteType: Basic-66869 -->
+
+- Zustand is a minimal state-management library: one `create()` call returns a hook you can use anywhere.
+- No Provider wrapper, no action types, no reducers — state lives in a store outside React.
+- Components subscribe with selectors, so only the components whose slice changed re-render.
+- It follows simplified Flux ideas: update with `set`, read with `get`, and the store also works outside React components.
+
+### How do you create and use a Zustand store?
+
+<!-- id: 0}[%mvQGRZ, noteType: Basic-66869 -->
+
+- Create: `const useStore = create(set => ({ count: 0, inc: () => set(s => ({ count: s.count + 1 })) }))`.
+- Consume: `const count = useStore(s => s.count)` and `const inc = useStore(s => s.inc)`.
+- `set` shallow-merges by default, so partial updates do not need spreading the whole state.
+- Scale by composing slice creators into one store, or keep several small stores — both are common.
+
+### How do you prevent unnecessary re-renders with Zustand?
+
+<!-- id: 3<_pGZm^K!, noteType: Basic-66869 -->
+
+- Subscribe to the smallest slice: `useStore(s => s.count)`, never the whole store.
+- The default comparison is `Object.is`; a selector returning a freshly created object re-renders every time.
+- For object slices, wrap the selector in `useShallow` so structurally equal values do not re-render.
+- Selecting only an action is free: function references are stable across renders.
+
+### How does Zustand compare to React Context?
+
+<!-- id: `sSu3mCIcc, noteType: Basic-66869 -->
+
+- Context broadcasts: every consumer re-renders when the context value changes, unless the tree is split.
+- Zustand subscriptions are per-selector: only components reading the changed slice re-render.
+- Context requires a Provider in the tree; a Zustand store is a plain hook with no provider.
+- Use Context for low-frequency values like theme, locale, or auth; use Zustand when state changes often and consumers are scattered.
+
+### What are the differences between Redux, React Query, and Zustand?
+
+<!-- id: CGMTs(8>y7, noteType: Basic-66869 -->
+
+- They are not three rivals for one job: Redux and Zustand manage **client** state, React Query manages **server** state.
+- Redux offers a strict, centralized workflow; Zustand trades conventions for lightness; React Query owns fetching and caching.
+
+| Aspect | Redux (Toolkit) | React Query | Zustand |
+| --- | --- | --- | --- |
+| Manages | Shared client state | Server state (a cache) | Shared client state |
+| Core API | Store, slices, reducers, actions | `useQuery` / `useMutation` | Hook store, `set` / `get` |
+| Boilerplate | Most | Least for fetching | Very little |
+| Async server data | Thunks or RTK Query | Built in: caching, retry, dedupe, refetch | Bring your own fetch |
+| Re-render control | `useSelector` selectors | Per-key observers | Per-selector subscriptions |
+| DevTools | Redux DevTools, time travel | Cache inspector | Redux DevTools compatible |
+| Best fit | Large apps, strict conventions, middleware | Any app that reads server data | Small-to-medium client state |
+
+- **One-line answer:** "Separate server state from client state first, then pick the lightest client tool that fits the team."
+
+### When would you use Redux, React Query, and Zustand together?
+
+<!-- id: @2ME;.3+1n, noteType: Basic-66869 -->
+
+- A common modern stack: React Query for all server data, plus Zustand or Redux for the remaining client/UI state.
+- Keeping server data out of the client store removes manual loading/error flags and stale copies of server rows.
+- Pick Redux when you need middleware, a strict action trail, or conventions for many teams; pick Zustand for minimal ceremony.
+- The mistake to avoid is using one tool for both kinds of state — that is how stores fill with cache that goes stale.
