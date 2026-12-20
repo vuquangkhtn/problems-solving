@@ -90,6 +90,35 @@ const PAGE_LABELS = {
   'interview-questions/resources/external-urls.md': 'External links',
   'interview-questions/frontend-scenarios/13-ab-testing.md': '13 A/B Testing',
   'interview-questions/frontend-scenarios/16-live-tracking-map.md': '16 Live Tracking Map',
+  'interview-questions/frontend-scenarios/17-modal-dialog.md': '17 Modal Dialog',
+  'interview-questions/frontend-scenarios/18-tabs.md': '18 Tabs',
+  'interview-questions/frontend-scenarios/19-file-explorer.md': '19 File Explorer',
+  'interview-questions/frontend-scenarios/20-image-carousel.md': '20 Image Carousel',
+  'interview-questions/frontend-scenarios/21-transfer-list.md': '21 Transfer List',
+  'interview-questions/frontend-scenarios/22-star-rating.md': '22 Star Rating',
+  'interview-questions/frontend-scenarios/23-data-table.md': '23 Data Table',
+  'interview-questions/frontend-scenarios/24-load-more-feed.md': '24 Load More Feed',
+  'interview-questions/frontend-scenarios/25-crud-screen.md': '25 CRUD Screen',
+  'interview-questions/frontend-scenarios/26-chart-from-fetch.md': '26 Chart From Fetch',
+  'interview-questions/frontend-scenarios/27-like-button.md': '27 Like Button',
+  'interview-questions/frontend-scenarios/28-auth-code-input.md': '28 Auth Code Input',
+  'interview-questions/frontend-scenarios/29-form-validation.md': '29 Form Validation',
+  'interview-questions/frontend-scenarios/30-dependent-form-fields.md':
+    '30 Dependent Form Fields',
+  'interview-questions/frontend-scenarios/31-drag-selection.md': '31 Drag Selection',
+  'interview-questions/frontend-scenarios/32-nested-checkboxes.md': '32 Nested Checkboxes',
+  'interview-questions/frontend-scenarios/33-stopwatch-and-clock.md': '33 Stopwatch and Clock',
+  'interview-questions/frontend-scenarios/34-progress-bars.md': '34 Progress Bars',
+  'interview-questions/frontend-scenarios/35-undo-redo-counter.md': '35 Undo Redo Counter',
+  'interview-questions/frontend-scenarios/36-timed-state-machines.md':
+    '36 Traffic Light and Grid Lights',
+  'interview-questions/frontend-scenarios/37-tic-tac-toe.md': '37 Tic-Tac-Toe',
+  'interview-questions/frontend-scenarios/38-connect-four.md': '38 Connect Four',
+  'interview-questions/frontend-scenarios/39-memory-game.md': '39 Memory Game',
+  'interview-questions/frontend-scenarios/40-wordle.md': '40 Wordle',
+  'interview-questions/frontend-scenarios/41-whack-a-mole.md': '41 Whack-a-Mole',
+  'interview-questions/frontend-scenarios/42-holy-grail-and-tweet-card.md':
+    '42 Holy Grail and Tweet Card',
 };
 
 /** Folder names whose display name is better stated than derived. */

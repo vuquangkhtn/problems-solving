@@ -21,7 +21,7 @@ Answers grouped by topic. Each page is a list of questions with short, spoken-st
 - [State Management](./state-management.md)
 - [Micro-Frontends](./microfrontend.md)
 - [Behavioral Questions](./behavioral-questions.md)
-- [Scenario-Based Questions](./frontend-scenarios.md) — sixteen open-ended problems, each with a diagnosis, a plan and a way to check the result
+- [Scenario-Based Questions](./frontend-scenarios.md) — forty-two open-ended problems, each with a diagnosis, a plan and a way to check the result
 
 ## Resources
 

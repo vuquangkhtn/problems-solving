@@ -29,9 +29,57 @@ Practice each answer as a diagnosis, a plan, and a way to check the result. Thes
 15. [How would you architect real-time UI updates in React using WebSockets or Server-Sent Events?](./frontend-scenarios/15-realtime-react.md)
 16. [How would you design a live-tracking map for officers and police?](./frontend-scenarios/16-live-tracking-map.md)
 
+### Overlays and keyboard widgets
+
+17. [Build an accessible modal dialog without `<dialog>`](./frontend-scenarios/17-modal-dialog.md)
+18. [Build accessible tabs](./frontend-scenarios/18-tabs.md)
+19. [Build a file explorer tree view](./frontend-scenarios/19-file-explorer.md)
+20. [Build an animated image carousel with at most two images in the DOM](./frontend-scenarios/20-image-carousel.md)
+21. [Build a transfer list with select-all](./frontend-scenarios/21-transfer-list.md)
+22. [Build a star rating control](./frontend-scenarios/22-star-rating.md)
+
+### Data-heavy UI
+
+23. [Build a data table with pagination, sorting and filters, then make it generic](./frontend-scenarios/23-data-table.md)
+24. [Build a "load more" feed on a two-level API](./frontend-scenarios/24-load-more-feed.md)
+25. [Build a searchable CRUD screen](./frontend-scenarios/25-crud-screen.md)
+26. [Fetch, bucket and chart data without a chart library](./frontend-scenarios/26-chart-from-fetch.md)
+27. [Build a like button against a flaky API](./frontend-scenarios/27-like-button.md)
+
+### Forms and input
+
+28. [Build a one-time code (OTP) input](./frontend-scenarios/28-auth-code-input.md)
+29. [Build a validated sign-up form, and a contact form with no JavaScript](./frontend-scenarios/29-form-validation.md)
+30. [Build forms with dependent and computed fields](./frontend-scenarios/30-dependent-form-fields.md)
+
+### Pointer and selection
+
+31. [Build drag-to-select on a grid and a drag-to-paint canvas](./frontend-scenarios/31-drag-selection.md)
+32. [Build a nested checkbox tree](./frontend-scenarios/32-nested-checkboxes.md)
+
+### Timers, animation and history
+
+33. [Build a stopwatch and a digital clock](./frontend-scenarios/33-stopwatch-and-clock.md)
+34. [Animate a queue of progress bars](./frontend-scenarios/34-progress-bars.md)
+35. [Build an undo/redo counter](./frontend-scenarios/35-undo-redo-counter.md)
+36. [Build timed state machines: traffic light and grid lights](./frontend-scenarios/36-timed-state-machines.md)
+
+### Games
+
+37. [Build tic-tac-toe, then generalize to N×N with M in a row](./frontend-scenarios/37-tic-tac-toe.md)
+38. [Build Connect Four](./frontend-scenarios/38-connect-four.md)
+39. [Build a memory match game](./frontend-scenarios/39-memory-game.md)
+40. [Build Wordle](./frontend-scenarios/40-wordle.md)
+41. [Build Whack-a-Mole](./frontend-scenarios/41-whack-a-mole.md)
+
+### CSS layout
+
+42. [Build the Holy Grail layout and a tweet card from a pixel spec](./frontend-scenarios/42-holy-grail-and-tweet-card.md)
+
 ### What interviewers evaluate
 
 - Problem solving and debugging
 - React performance and frontend architecture
 - Browser fundamentals, security, and reliability
 - Clear tradeoffs and evidence that a change worked
+- UI implementation: component design, accessibility, events and timers
